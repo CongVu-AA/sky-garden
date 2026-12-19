@@ -1,0 +1,67 @@
+/* R7.4: compact upgrade comparison and action button sizing. */
+#modal-box .kvtm-modal-content{min-width:0;max-width:100%;}
+#modal-box.kvtm-modal:has(.mush-upgrade-view){width:460px!important;max-width:92%!important;padding:44px 26px 22px!important;}
+#modal-box:has(.mush-upgrade-view) .kvtm-modal-content{gap:0!important;overflow-x:hidden!important;}
+#modal-box .mush-upgrade-view{text-align:center;min-width:0;width:100%;color:#e6f5fb;}
+#modal-box .upgrade-compare{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);align-items:center;gap:8px;background:rgba(7,38,82,.58);padding:10px 9px;border-radius:12px;border:1px solid rgba(130,210,255,.35);min-width:0;}
+#modal-box .upgrade-compare.single{grid-template-columns:minmax(0,1fr);}
+#modal-box .upgrade-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center;}
+#modal-box .upgrade-level{font-size:10.5px;font-weight:700;color:#bfeaff;line-height:1.2;}
+#modal-box .upgrade-item img.upgrade-art{display:block;width:85px;height:85px;object-fit:contain;image-rendering:auto;filter:none;}
+#modal-box .upgrade-name{font-weight:800;font-size:12px;color:#fff;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;}
+#modal-box .upgrade-next .upgrade-name{color:#ffe854;}
+#modal-box .upgrade-bonus{font-size:11px;color:#9eff7a;line-height:1.3;}
+#modal-box .upgrade-arrow{color:#ffe854;font-size:25px;font-weight:900;text-align:center;}
+#modal-box .mush-production{font-size:11px;line-height:1.45;margin:8px 0 5px;color:#d0efff;}
+#modal-box .mush-cost{font-size:12px;line-height:1.4;margin:7px 0 8px;}
+#modal-box .mush-cost b{color:#ffe854;}
+#modal-box .mush-note{font-size:10px;color:#bfeaff;line-height:1.4;margin:5px 0 0;}
+#modal-box .mush-tier-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin-top:8px;}
+/* Action controls follow text size. Fixed-size navigation and category tabs retain their own layout. */
+#modal-box .r7-btn:not(.sm),#game-shell .r7-btn.chest-menu-btn{width:max-content!important;max-width:100%!important;padding:0 13px 1px!important;flex:0 0 auto!important;min-width:0!important;}
+#modal-box .mush-tier-actions .r7-btn{height:29px!important;min-width:100px!important;white-space:nowrap!important;font-size:12px!important;}
+#modal-box #do-buy-confirm{padding:0 15px!important;}
+#modal-box #cf-btn-yes,#modal-box #cf-btn-no{min-width:88px!important;}
+#modal-box .r7-btn.pskill-up-btn{padding:0 10px 1px!important;font-size:11px!important;}
+#modal-box #btn-eq-lvlup{padding:0 10px!important;}
+#game-shell #arena-chest-menu .r7-btn{width:112px!important;height:27px!important;padding:0 11px 1px!important;font-size:11px!important;}
+#modal-box .r74-action-note{display:block;font-size:10px;line-height:1.3;color:#d4edfa;text-align:center;margin:2px 0;}
+#modal-box .eq-stat-box .r74-action-note{color:inherit;display:inline-block;margin-right:5px;}
+#modal-box .r74-action-group{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;}
+
+/* R9 compact cloud dialogs */
+#modal-box:has(.cloud-info,.cloud-gem-row){width:420px!important;max-width:92%!important;}
+.cloud-info{text-align:center;line-height:1.5;font-size:12px;color:#f2f9ff;display:flex;align-items:center;flex-direction:column;gap:4px;}
+.cloud-info img{width:76px;height:76px;object-fit:contain;}
+.cloud-gem-row{display:flex;justify-content:center;gap:14px;margin:4px 0;}
+.cloud-gem-card{width:138px;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 42%,#71b69c,#15546e 85%);border:1px solid #9acf72;border-radius:8px;padding:8px;font-size:12px;}
+.cloud-gem-card img{width:76px;height:76px;object-fit:contain;}
+.cloud-enough{color:#c9ff91;} .cloud-missing{color:#ffd0a0;}
+.cloud-task{padding:8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;background:#144e68;border:1px solid #79b4b8;border-radius:7px;text-align:center;font-size:11px;line-height:1.4;}
+.cloud-task b{color:#ffe8a0;} .cloud-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.cloud-gem-card button,.cloud-actions button,.cloud-task button{min-width:75px!important;width:auto!important;max-width:100%;font-size:11px!important;}
+
+/* R9.1: compact gem purchase status, no new UI skin. */
+.cloud-funds{width:100%;flex-basis:100%;text-align:center;font-size:11px;line-height:1.3;margin-bottom:4px;}
+.cloud-gem-card>span:last-child{min-height:25px;display:flex;align-items:center;justify-content:center;font-size:11px;}
+
+#modal-box .buy-btn-row:has(.cloud-funds){flex-wrap:wrap!important;}
+
+/* R12: compact garden journal, existing classic modal/button skin */
+.r12-save-info,.r12-garden-summary{background:#14536b;color:#e5f6ff;padding:8px 10px;border:1px solid #75bcc5;border-radius:7px;text-align:center;font-size:11px;line-height:1.5;}
+.r12-garden-list{display:grid;gap:5px;min-width:0}.r12-garden-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#165b78;border:1px solid #6faeb9;border-radius:6px;padding:7px 9px;min-width:0}.r12-garden-row b{font-size:12px;color:#ffea9c}.r12-garden-row small{display:block;font-size:10px;color:#dbf5ff;margin-top:3px;line-height:1.4}.r12-garden-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}.r12-garden-row button{flex-shrink:0}.r12-garden-row>div{min-width:0}
+
+/* R13 farming dialogs, reuse R7 buttons and frame. */
+#modal-box .farm-info{display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center;gap:10px;padding:9px;background:#124e70a8;border-radius:7px;text-align:left;font-size:11px;line-height:1.45;}
+#modal-box .farm-art{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1px;}
+#modal-box .farm-art img,#modal-box .farm-pet{width:58px;height:58px;object-fit:contain;}
+#modal-box .farm-info b,#modal-box .farm-row b{color:#ffe9a2;}
+#modal-box .farm-progress{height:8px;border:1px solid #c6d7e7;background:#123f5f;border-radius:6px;overflow:hidden;margin:4px 0;}
+#modal-box .farm-progress i{display:block;height:100%;background:linear-gradient(#edfb8a,#74b833);}
+#modal-box .farm-note{font-size:11px;line-height:1.4;text-align:center;padding:6px;color:#e1f7ff;overflow-wrap:anywhere;}
+#modal-box .farm-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:3px 0;}
+#modal-box .farm-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 7px;min-width:0;background:#14536b9c;border:1px solid #75b7c0a8;border-radius:6px;}
+#modal-box .farm-row img{width:40px;height:40px;object-fit:contain;}
+#modal-box .farm-row b{display:block;font-size:11px;line-height:1.25;}
+#modal-box .farm-row small{display:block;font-size:10px;color:#d4eff7;line-height:1.25;overflow-wrap:anywhere;}
+#modal-box .farm-count{color:#d4f7a5;font-size:13px;font-weight:bold;}

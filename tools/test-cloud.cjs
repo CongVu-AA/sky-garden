@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx=vm.createContext({console});
+vm.runInContext(`const SPECIAL_ITEMS={item_vial_pink:{priceGold:270000,priceXu:20,singlePurchase:true},item_vial_orange:{priceGold:15000000,priceXu:200}};const STATE={gold:0,xu:0,level:1,inventory:{},stats:{harvested:0},map:'clouds',cloudProgress:null,floor20Unlocked:false,visitingFriend:null};function maxCloudFloor(){return STATE.cloudProgress?.highest||1;}`,ctx);
+vm.runInContext(fs.readFileSync('src/core/cloud-progression.js','utf8'),ctx);
+vm.runInContext(`STATE.cloudProgress=newCloudProgress();repairCloudProgress()`,ctx);
+const run=s=>vm.runInContext(s,ctx);let n=0;function check(expr){assert.ok(run(expr),expr);n++;}
+check('maxCloudFloor()===1');check('!unlockCloudFloor(2)');run('STATE.level=3;STATE.stats.harvested=10');check('claimCloudQuest(2)');check('!claimCloudQuest(2)');check('unlockCloudFloor(2)');check('cloudCount("item_vial_pink")===0');check('!unlockCloudFloor(2)');check('!unlockCloudFloor(4)');check('CLOUD_RULES[3].level===15&&CLOUD_RULES[4].level===30');
+run('STATE.level=500;STATE.inventory.item_vial_pink=100;STATE.inventory.item_vial_orange=10000');for(let f=3;f<=19;f++)check(`unlockCloudFloor(${f})`);check('CLOUD_RULES[10].orange===5&&CLOUD_RULES[20].orange===120');run('STATE.inventory.item_vial_orange=119');check('!unlockCloudFloor(20)');run('STATE.inventory.item_vial_orange=120');check('unlockCloudFloor(20)');check('cloudCount("item_vial_orange")===0');check('!unlockCloudFloor(20)');check('maxCloudFloor()===20&&STATE.floor20Unlocked');run('STATE.level=499');check('!rainbowEligible()&&!upgradeRainbow()');run('STATE.level=500');for(let l=1;l<=5;l++){run(`STATE.stats.harvested+=${l*100}`);check('claimRainbowQuest()');check('!claimRainbowQuest()');check('upgradeRainbow()');check(`STATE.cloudProgress.rainbow===${l}`);}check('!upgradeRainbow()');check('rainbowBonus(1)===75&&rainbowBonus(2)===0');check('claimMoonstone(1,()=>0)');check('!claimMoonstone(2,()=>0)');check('!claimMoonstone(1,()=>.99)');run('STATE.inventory.gem_moonstone=5');check('redeemCloudWish()');check('!redeemCloudWish()');check('STATE.inventory.fert_6===3');run('STATE.visitingFriend="a"');check('rainbowBonus(1)===0&&!claimMoonstone(1,()=>0)');run('STATE.visitingFriend=null;STATE.cloudProgress=null;STATE.floor20Unlocked=false;STATE.level=52;repairCloudProgress()');check('maxCloudFloor()===19');
+run('STATE.gold=270000;STATE.xu=200;STATE.inventory.item_vial_pink=0;STATE.inventory.item_vial_orange=0');
+check('!buyCloudGem("item_vial_pink",2,"gold")&&STATE.gold===270000');
+check('!buyCloudGem("item_vial_pink",0,"gold")&&!buyCloudGem("item_vial_pink",1.5,"gold")');
+check('!buyCloudGem("item_vial_pink",1,"clover")&&!buyCloudGem("gem_rainbow",1,"gold")');
+check('buyCloudGem("item_vial_pink",1,"gold")&&STATE.gold===0&&cloudCount("item_vial_pink")===1');
+check('!buyCloudGem("item_vial_pink",1,"gold")');
+check('buyCloudGem("item_vial_orange",1,"xu")&&STATE.xu===0&&cloudCount("item_vial_orange")===1');
+check('!buyCloudGem("item_vial_orange",100,"gold")');
+run('STATE.gold=30000000');check('buyCloudGem("item_vial_orange",2,"gold")&&STATE.gold===0&&cloudCount("item_vial_orange")===3');
+run('STATE.visitingFriend="friend";STATE.xu=20');check('!buyCloudGem("item_vial_pink",1,"xu")&&STATE.xu===20');
+run('STATE.visitingFriend=null;STATE.inventory.item_vial_pink=Number.MAX_SAFE_INTEGER');check('!buyCloudGem("item_vial_pink",1,"xu")&&STATE.xu===20');
+console.log(`PASS ${n} cloud assertions`);

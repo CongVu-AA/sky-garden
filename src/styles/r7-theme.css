@@ -1,0 +1,161 @@
+/* R7 | Unified art direction: sky blue, leaf green, brushed gold, warm parchment.
+   The game canvas, controls and game state are untouched. */
+#modal-backdrop{background:rgba(8,22,39,.38)!important;backdrop-filter:none!important;padding:15px!important;}
+#modal-box.kvtm-modal{width:560px;min-height:0!important;max-height:526px!important;padding:49px 28px 25px!important;justify-content:flex-start!important;gap:0!important;overflow:visible!important;isolation:isolate;border:none!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;color:#fff5df;}
+#modal-box.kvtm-modal::before,#modal-box.kvtm-modal::after{content:none!important;display:none!important;}
+#modal-box .kvtm-modal-frame-bg{display:none!important;}
+#modal-box .r7-surface{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:drop-shadow(0 7px 9px #071a3870);}
+#modal-box:not(.expedition-map):not(.battle-vs-modal) .kvtm-modal-content{position:relative;z-index:2;max-height:445px!important;overflow-y:auto!important;overflow-x:hidden!important;gap:9px!important;padding:0 1px 2px!important;font-family:'Lato','Trebuchet MS',Arial,sans-serif!important;font-size:12px;line-height:1.4;}
+#modal-box .kvtm-modal-header{display:flex!important;top:13px!important;left:50%!important;transform:translateX(-50%)!important;height:27px!important;width:max-content!important;min-width:0!important;max-width:calc(100% - 88px)!important;padding:0 3px!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;align-items:center;justify-content:center;white-space:nowrap;font-family:'Baloo 2','Trebuchet MS','Lato',sans-serif!important;font-size:22px!important;font-weight:700!important;color:#fff0a0!important;text-shadow:0 1px 0 #1c4937,0 2px 2px #163d50!important;letter-spacing:.1px;line-height:1.12!important;}
+#modal-box .kvtm-close{display:block!important;position:absolute!important;top:9px!important;right:8px!important;width:31px!important;height:31px!important;padding:0!important;background:var(--r7-close) center/contain no-repeat!important;border:0!important;border-image:none!important;box-shadow:none!important;opacity:1!important;z-index:22!important;}
+#modal-box .kvtm-close img,#modal-box .kvtm-close::before,#modal-box .kvtm-close::after{display:none!important;content:none!important;}
+#modal-box .kvtm-close:hover{filter:brightness(1.12);transform:scale(1.04)!important;}
+#modal-box.kvtm-modal.compact{width:430px;max-width:92%;padding:46px 27px 23px!important;}
+#modal-box.kvtm-modal.confirm-dialog,#modal-box.kvtm-modal.wood-confirm{width:370px!important;min-height:0!important;padding:43px 25px 20px!important;}
+#modal-box.confirm-dialog .cf-msg{font-family:'Lato','Trebuchet MS',Arial,sans-serif!important;font-size:13px!important;font-weight:600!important;line-height:1.45!important;text-shadow:0 1px 1px #133d59!important;margin:0!important;}
+#modal-box.confirm-dialog .cf-actions{margin:9px 0 0!important;gap:12px!important;}
+#modal-box.confirm-dialog .kvtm-modal-content{align-items:center;overflow:visible!important;}
+/* buttons: one complete composited art surface, dynamic text, no border-image, no pseudo-element gloss */
+.r7-btn, #modal-box .r7-btn{box-sizing:border-box!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;gap:5px!important;min-width:0!important;min-height:0!important;width:auto;max-width:100%;height:29px!important;padding:0 15px 1px!important;line-height:1.1!important;white-space:nowrap!important;font-family:'Lato','Trebuchet MS',Arial,sans-serif!important;font-size:12px!important;font-weight:700!important;letter-spacing:0!important;color:#fff9e9!important;text-shadow:0 1px 1px #3e2b1d,0 -1px 0 #58412a!important;border:0!important;border-image:none!important;box-shadow:none!important;border-radius:0!important;background:var(--r7-art,var(--r7-small_gold)) center/100% 100% no-repeat!important;cursor:pointer!important;flex:0 0 auto;transition:filter .12s,transform .10s;}
+.r7-btn::before,.r7-btn::after,#modal-box .r7-btn::before,#modal-box .r7-btn::after{content:none!important;display:none!important;}
+.r7-btn:hover:not(:disabled),#modal-box .r7-btn:hover:not(:disabled){filter:brightness(1.10)!important;transform:translateY(-1px)!important;}
+.r7-btn:active:not(:disabled),#modal-box .r7-btn:active:not(:disabled){filter:brightness(.92)!important;transform:translateY(1px)!important;}
+.r7-btn:disabled,#modal-box .r7-btn:disabled{cursor:not-allowed!important;filter:grayscale(.7) brightness(.88)!important;opacity:.8!important;}
+.r7-btn:focus-visible,#modal-box .r7-btn:focus-visible,.kvtm-close:focus-visible{outline:2px solid #fff8a8!important;outline-offset:2px!important;}
+#modal-box .r7-btn.sm{width:100%;height:28px!important;padding:0 9px 1px!important;font-size:11px!important;}
+#modal-box .r7-btn[data-pay-mode]{height:26px!important;padding:0 12px 1px!important;font-size:11px!important;}
+#modal-box .r7-btn[data-pay-mode].grey{opacity:.74!important;cursor:pointer!important;}
+#modal-box #do-buy-confirm{height:32px!important;padding:0 20px!important;width:auto!important;align-self:center!important;flex:none!important;}
+#modal-box #cf-btn-yes,#modal-box #cf-btn-no{min-width:94px!important;}
+#modal-box #btn-eq-lvlup{height:24px!important;font-size:10px!important;padding:0 10px!important;}
+#arena-chest-menu{gap:5px!important;}#arena-chest-menu .r7-btn{width:124px!important;height:27px!important;font-size:11px!important;}
+#pot-action-menu .r7-btn{height:28px!important;min-width:100px!important;}
+/* consistent cards, price labels, and shop tabs; no text baked into art */
+#modal-box.kvtm-modal.shop-classic{width:704px!important;min-height:0!important;padding:45px 34px 25px!important;max-height:526px!important;}
+#modal-box.shop-classic .kvtm-modal-header{font-size:20px!important;}
+#modal-box.kvtm-modal.shop-classic .kvtm-modal-content{overflow:visible!important;gap:7px!important;}
+#modal-box .shop-header-bar{position:static!important;display:flex;justify-content:center!important;margin:0 0 5px!important;padding:0!important;border:0!important;background:none!important;}
+#modal-box .shop-top-tabs{display:flex!important;justify-content:center!important;gap:5px!important;flex-wrap:nowrap!important;}
+#modal-box .shop-top-tab{background:var(--r7-tab_normal) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:88px!important;height:37px!important;padding:4px 8px!important;gap:4px!important;color:#543a20!important;font-family:'Lato',Arial,sans-serif!important;font-size:10px!important;font-weight:700!important;text-shadow:none!important;}
+#modal-box .shop-top-tab.active{background-image:var(--r7-tab_active)!important;color:#fffbea!important;text-shadow:0 1px 1px #295515!important;}
+#modal-box .shop-top-tab img{width:21px!important;height:21px!important;filter:none!important;}
+#modal-box .shop-top-tab span{display:inline!important;white-space:nowrap;}
+#modal-box .shop-classic-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 9px!important;}
+#modal-box :is(.shop-sun-card,.shop-card,.dq-rew-card){background:var(--r7-card) center/100% 100% no-repeat!important;border:0!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;}
+#modal-box .shop-sun-card{height:141px!important;padding:9px 10px 8px!important;gap:3px!important;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:0!important;}
+#modal-box .shop-sun-card:hover{transform:translateY(-1px)!important;filter:brightness(1.05)!important;}
+#modal-box .shop-price-pill{width:100%!important;min-height:28px!important;height:auto!important;max-height:41px!important;background:#c4e8d4!important;border:1px solid #6c9878!important;box-shadow:none!important;border-radius:5px!important;padding:2px 4px!important;font-size:10px!important;font-weight:700!important;line-height:1.1!important;color:#79511e!important;text-shadow:none!important;}
+#modal-box .shop-price-pill div{display:flex;align-items:center;justify-content:center;gap:3px;}
+#modal-box .shop-sun-card .sun-item-pic{height:58px!important;width:72px!important;object-fit:contain!important;filter:none!important;}
+#modal-box .shop-sun-name{font-family:'Lato','Trebuchet MS',Arial,sans-serif!important;font-size:11px!important;font-weight:800!important;line-height:1.13!important;color:#fff8ca!important;text-shadow:0 1px 1px #244b2e!important;-webkit-text-stroke:.55px #315225;paint-order:stroke fill;min-height:23px!important;display:flex;align-items:center;justify-content:center;text-align:center;}
+#modal-box .shop-page-dots{text-align:center;color:#d6f0f3!important;font-size:11px!important;font-weight:600!important;text-shadow:none!important;}
+#modal-box .shop-page-arrow{width:31px!important;height:34px!important;background:var(--r7-arrow_right) center/contain no-repeat!important;border:0!important;box-shadow:none!important;}
+#modal-box .shop-page-arrow.left{left:-29px!important;background-image:var(--r7-arrow_left)!important;}#modal-box .shop-page-arrow.right{right:-29px!important;}
+#modal-box .shop-page-arrow img{visibility:hidden!important;}#modal-box .shop-page-arrow:disabled{opacity:.28!important;filter:none!important;}
+/* purchase: card and information, compact quantity + payment controls */
+#modal-box.kvtm-modal.buy-classic{width:435px!important;min-height:0!important;max-height:510px!important;padding:46px 28px 25px!important;}
+#modal-box.buy-classic .kvtm-modal-content{overflow:visible!important;gap:8px!important;}
+#modal-box .buy-header-ribbon{display:none!important;}
+#modal-box .buy-main-row{display:grid!important;grid-template-columns:110px minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important;}
+#modal-box.buy-classic .shop-sun-card{height:135px!important;}
+#modal-box .buy-info-card{border:0!important;box-shadow:none!important;background:#125e824d!important;border-radius:7px!important;padding:9px 12px!important;display:flex;flex-direction:column;justify-content:space-between;gap:7px;}
+#modal-box .buy-title-yellow{font-size:14px!important;color:#fff0a0!important;font-weight:700!important;text-shadow:0 1px 1px #284e43!important;}
+#modal-box .buy-stat-line{font-size:11.5px!important;font-weight:600!important;line-height:1.45!important;text-shadow:0 1px 1px #1c5576!important;}
+#modal-box .buy-desc-text{position:static!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:6px 0 0!important;margin:0!important;border-top:1px solid #89c9dc60!important;font-size:11px!important;font-weight:500!important;line-height:1.35!important;color:#e6f4fa!important;}
+#modal-box .buy-cyan-panel{background:#95dce51f!important;border:1px solid #a3dfeb66!important;box-shadow:none!important;border-radius:7px!important;padding:7px 10px!important;margin:0!important;}
+#modal-box .buy-panel-lbl{font-size:11px!important;font-weight:600!important;margin:3px 0!important;}
+#modal-box .buy-stepper{gap:12px!important;margin:4px 0 7px!important;}
+#modal-box .buy-pill-val,.qty-val{background:#115d83!important;border:1px solid #78b5c6!important;box-shadow:inset 0 1px 3px #0b345455!important;color:#fff7d4!important;border-radius:5px!important;min-height:21px;font-size:12px!important;font-weight:700!important;}
+#modal-box .buy-step-btn{width:23px!important;height:25px!important;background:var(--r7-arrow_right) center/contain no-repeat!important;}
+#modal-box #qty-minus{background-image:var(--r7-arrow_left)!important;}#modal-box .buy-step-btn img{visibility:hidden;}
+#modal-box .buy-btn-row{justify-content:center!important;gap:8px!important;}
+/* quests, reward receipt, controls */
+#modal-box.kvtm-modal.quest-classic{width:595px!important;padding:49px 32px 23px!important;}
+#modal-box.kvtm-modal.quest-receipt{width:430px!important;padding:47px 30px 23px!important;}
+#modal-box .dq-sub{font-size:11.5px!important;font-weight:600!important;line-height:1.4!important;text-align:center;text-shadow:none!important;margin:0 0 5px!important;}
+#modal-box .dq-list{gap:5px!important;margin:0 12px 5px!important;}
+#modal-box .dq-row{background:#a6ddec32!important;border:1px solid #b8e8f33b!important;border-radius:7px!important;padding:4px 10px!important;min-height:29px!important;}
+#modal-box .dq-row.done{background:#b1eb7b44!important;}
+#modal-box .dq-num{width:20px!important;height:20px!important;font-size:10px!important;background:#1a6b85!important;border:1px solid #88bcca!important;}
+#modal-box .dq-title,#modal-box .dq-prog{font-size:11.5px!important;font-weight:600!important;text-shadow:0 1px 1px #285776!important;}
+#modal-box .dq-rewards-wrap{gap:16px!important;margin:5px 6px!important;}
+#modal-box .dq-rew-lbl{font-size:12px!important;color:#ffefaa!important;font-weight:700!important;text-shadow:0 1px 1px #314b3f!important;}
+#modal-box .dq-rew-cards{gap:7px!important;justify-content:flex-start!important;}
+#modal-box .dq-rew-card{height:83px!important;max-width:80px!important;min-width:45px!important;gap:2px!important;padding:6px!important;}
+#modal-box .dq-rew-card img{width:34px!important;height:34px!important;filter:none!important;}
+#modal-box .dq-rew-card span{font-size:10.5px!important;font-weight:700!important;}
+#modal-box.kvtm-modal.auto-classic{width:402px!important;padding:46px 28px 22px!important;}
+#modal-box .auto-ctrl-grid{gap:6px 10px!important;grid-template-columns:94px 1fr 1fr!important;padding:3px!important;}
+#modal-box :is(.auto-lbl,.kvtm-radio-label,.kvtm-check-label){font-size:11.5px!important;font-weight:600!important;text-shadow:0 1px 1px #18475c!important;}
+#modal-box .kvtm-radio,#modal-box .kvtm-check{width:18px!important;height:18px!important;border:0!important;box-shadow:none!important;background:var(--r7-radio_off) center/contain no-repeat!important;}
+#modal-box .kvtm-radio.checked{background-image:var(--r7-radio_on)!important;}
+#modal-box .kvtm-check{background-image:var(--r7-check_off)!important;}#modal-box .kvtm-check.checked{background-image:var(--r7-check_on)!important;}
+#modal-box :is(.kvtm-radio,.kvtm-check)::before,#modal-box :is(.kvtm-radio,.kvtm-check)::after{content:none!important;display:none!important;}
+#modal-box .kvtm-select-box{background:#0d618a!important;border:1px solid #b6cf7b!important;border-radius:6px!important;box-shadow:inset 0 1px 4px #0b395b!important;}
+/* house customization: distinct image panel and smaller settings groups */
+#modal-box:has(.house-grid){width:565px!important;padding:49px 29px 24px!important;}
+#modal-box .house-grid{grid-template-columns:175px minmax(0,1fr)!important;gap:13px!important;align-items:stretch!important;}
+#modal-box .house-preview-card{border:2px solid #d2b36a!important;border-radius:8px!important;box-shadow:0 2px 4px #0c3e5866!important;min-height:180px!important;padding:9px 7px!important;}
+#modal-box .house-preview-card img{height:145px!important;filter:none!important;}
+#modal-box .house-preview-card>div:last-child{font-size:12px!important;}
+#modal-box .swatch-track{background:#125b81!important;border:1px solid #83bfd0!important;box-shadow:none!important;padding:4px 6px!important;border-radius:6px!important;gap:5px!important;}
+#modal-box .swatch{width:19px!important;height:19px!important;border:1px solid #f4e2bd!important;border-radius:4px!important;}
+#modal-box .swatch.active{outline:2px solid #ffe26d!important;outline-offset:1px;transform:none!important;box-shadow:none!important;}
+/* equipment: independent wood shell, separate title and two paper surfaces */
+#modal-box.kvtm-modal.equip-theme{width:680px!important;height:auto!important;min-height:0!important;max-height:520px!important;padding:60px 32px 27px!important;}
+#modal-box.equip-theme .kvtm-modal-header{background:var(--r7-blue) center/100% 100% no-repeat!important;color:#fff4ce!important;padding:0 30px!important;height:41px!important;top:4px!important;font-size:23px!important;}
+#modal-box.equip-theme .kvtm-close{top:12px!important;right:11px!important;opacity:1!important;}
+#modal-box.equip-theme .eq-grid-wrap{grid-template-columns:1.17fr 1fr!important;gap:12px!important;align-items:stretch!important;height:auto!important;}
+#modal-box.equip-theme .eq-parchment{background:linear-gradient(150deg,#f4e4b9,#dfc08b)!important;border:1px solid #b38b57!important;box-shadow:inset 0 0 0 2px #fff0c7,inset 0 0 13px #89613733!important;border-radius:7px!important;padding:10px!important;}
+#modal-box.equip-theme .eq-slot{width:42px!important;height:42px!important;background:var(--r7-eq_slot) center/100% 100% no-repeat!important;border:none!important;border-radius:0!important;box-shadow:none!important;}
+#modal-box.equip-theme .eq-slot img{width:31px!important;height:31px!important;}
+#modal-box.equip-theme .eq-slot:hover{filter:brightness(1.12)!important;transform:none!important;}
+#modal-box.equip-theme .eq-stat-box{background:#b58b5652!important;border:1px solid #b39163!important;box-shadow:none!important;border-radius:5px!important;padding:7px 8px!important;font-size:10px!important;line-height:1.4!important;}
+#modal-box.equip-theme .eq-parchment:nth-child(2)>div:nth-child(2){grid-template-columns:repeat(4,42px)!important;gap:6px!important;}
+#modal-box.equip-theme .eq-parchment:nth-child(2)>div:last-child{gap:6px!important;}
+#modal-box.equip-theme #btn-eq-prev,#modal-box.equip-theme #btn-eq-next{width:22px!important;height:22px!important;background:var(--r7-arrow_right) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;}
+#modal-box.equip-theme #btn-eq-prev{background-image:var(--r7-arrow_left)!important;}
+/* challenge and battle retain their own materials and layouts */
+#modal-box.kvtm-modal.stage-scroll{width:660px!important;min-height:0!important;padding:42px 30px 25px!important;}
+#modal-box.stage-scroll .kvtm-modal-header{color:#69401c!important;text-shadow:0 1px #ffedb6!important;}
+#modal-box.stage-scroll .stage-rew-bar{background:#59303b!important;color:#fff4cf!important;border:1px solid #9d7465!important;border-radius:6px!important;margin:0 0 4px!important;padding:9px!important;}
+#modal-box .stage-match-card{background:linear-gradient(150deg,#f9e5ac,#dfb66d)!important;border:1px solid #ad8244!important;box-shadow:inset 0 1px #fff4d3!important;border-radius:6px!important;padding:6px 5px!important;}
+#modal-box .stage-match-card.locked{opacity:.56!important;filter:grayscale(.5)!important;}
+#modal-box .stage-fight-btn{height:25px!important;padding:0 12px!important;font-size:10px!important;}
+#modal-box.kvtm-modal:is(.expedition-map,.battle-vs-modal){width:810px!important;height:495px!important;min-height:0!important;padding:0!important;overflow:hidden!important;background:#173955!important;border:2px solid #d6af63!important;border-radius:10px!important;box-shadow:0 7px 15px #071a3866!important;}
+#modal-box:is(.expedition-map,.battle-vs-modal) .r7-surface{display:none!important;}
+#modal-box:is(.expedition-map,.battle-vs-modal) .kvtm-modal-content{max-height:none!important;height:100%!important;padding:0!important;overflow:hidden!important;}
+#modal-box.kvtm-modal.result-banner{padding:46px 26px 23px!important;}
+/* Visual QA corrections: no off-panel arrows or clipped price lines. */
+#modal-box.shop-classic .shop-page-arrow.left{left:-24px!important;}#modal-box.shop-classic .shop-page-arrow.right{right:-24px!important;}
+#modal-box.shop-classic .shop-page-arrow{top:56%!important;width:26px!important;height:29px!important;}
+#modal-box .shop-price-pill{flex:0 0 auto!important;max-height:none!important;overflow:visible!important;line-height:1.13!important;}
+#modal-box .shop-price-pill:has(.clover-line){min-height:39px!important;}
+#modal-box .shop-price-pill img{width:11px!important;height:11px!important;}
+#modal-box .shop-sun-card .sun-item-pic{flex-shrink:1!important;min-height:45px!important;}
+#modal-box .shop-sun-name{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;min-height:24px!important;flex:0 0 24px!important;}
+#modal-box .house-grid{align-items:center!important;}
+#modal-box .house-preview-card{display:flex;flex-direction:column;justify-content:center;min-height:205px!important;height:auto!important;}
+#modal-box .house-preview-card img{height:166px!important;}
+#modal-box .stage-boss-preview{min-height:74px!important;height:86px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;background:linear-gradient(140deg,#5b222d,#371e28)!important;color:#ffe7b2!important;border:1px solid #a26958!important;border-radius:6px!important;font-size:13px;font-weight:700;}
+#modal-box .stage-boss-preview img{width:62px!important;height:68px!important;object-fit:contain!important;}
+#modal-box .stage-match-row{margin-top:3px!important;}
+#modal-box .stage-match-card{min-height:118px!important;}
+#modal-box .stage-match-card .stage-fight-btn{min-width:64px!important;}
+#modal-box.kvtm-modal.stage-scroll .kvtm-modal-content{overflow:visible!important;max-height:none!important;}
+#modal-box .buy-title-yellow{display:none!important;}
+#modal-box.buy-classic .buy-main-row{align-items:center!important;}
+#modal-box .buy-cyan-panel{padding:6px 10px!important;}
+#modal-box .buy-info-card{min-height:114px!important;}
+#modal-box .r7-btn.grey[data-pay-mode]{opacity:.95!important;}
+/* common auxiliary windows and HUD: same typography, colors, controls, no changes to hitboxes */
+#modal-box :is(input,select,textarea){background:#105a7e!important;color:#fff8dc!important;border:1px solid #8bc4d3!important;box-shadow:none!important;border-radius:5px!important;padding:5px 7px!important;font-size:12px!important;}
+#modal-box :is(.pskill-card,.reward-card,.quest-row,.gift-card,.war-card,.crate-card){border-width:1px!important;box-shadow:none!important;border-radius:7px!important;}
+#modal-box .pskill-card{background:#145e8366!important;border-color:#9fd1be!important;}
+#modal-box .pskill-name{color:#ffe9a2!important;}
+#modal-box .kvtm-modal-content::-webkit-scrollbar{width:7px!important;}
+#modal-box .kvtm-modal-content::-webkit-scrollbar-thumb{background:#83ae45!important;border:1px solid #c4db8d!important;border-radius:5px!important;}
+#modal-box .kvtm-modal-content::-webkit-scrollbar-track{background:#125372!important;}
+#dock-tooltip,#toast{border:1px solid #c5bc77!important;border-radius:7px!important;background:#163b54f2!important;box-shadow:0 2px 7px #0004!important;font-family:'Lato','Trebuchet MS',Arial,sans-serif!important;font-size:11px!important;}
+
+

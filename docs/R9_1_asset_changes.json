@@ -1,0 +1,59 @@
+[
+  {
+    "key": "gem_divine",
+    "original_sha256": "5d81a699fc14755bfbb25cc1daea6930b95bbfac5d23f256b315eb423a554de2",
+    "original_size": [
+      1254,
+      1254
+    ],
+    "crop": [
+      315,
+      333,
+      933,
+      911
+    ],
+    "runtime_size": [
+      618,
+      578
+    ],
+    "sha256": "779dfaa41137abfb6e80fc08c3a0cf332c3458b579458f846a9d136e48f0d929"
+  },
+  {
+    "key": "gem_orange",
+    "original_sha256": "73ecebb634baab2116d83ccd1775fb45ff11b31b42a3bd1d7b1ba2e41c0cb10c",
+    "original_size": [
+      1254,
+      1254
+    ],
+    "crop": [
+      300,
+      319,
+      942,
+      938
+    ],
+    "runtime_size": [
+      642,
+      619
+    ],
+    "sha256": "eb8d4fc08f5376fdab19a879fc98c10605bbafabf87bd7525573b2b980bdd998"
+  },
+  {
+    "key": "gem_rainbow",
+    "original_sha256": "a8410a9174f5ba1c0b66ebf6889d7633745ebd71bae3a13bb0c9a35f06c9a529",
+    "original_size": [
+      1254,
+      1254
+    ],
+    "crop": [
+      271,
+      306,
+      975,
+      939
+    ],
+    "runtime_size": [
+      704,
+      633
+    ],
+    "sha256": "9a874197a91106f84f1acf12577a52dfd0883fdd7f63c07d943e7e5953d42948"
+  }
+]

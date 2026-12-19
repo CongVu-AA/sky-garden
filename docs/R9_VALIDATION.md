@@ -1,0 +1,6 @@
+# R9 validation
+- PASS: Node syntax check for source JS (re-run after final patch), 63 domain assertions in tools/test-cloud.cjs, including insufficient gems, sequential floor unlock, 120 Cam, level 500, rainbow level 5, moonstone eligibility, wish consumption and R8 migration of accessible floors.
+- PASS: original R7.6 baseline SHA-256 and 438 assets / 483 references via verify.py. 434 previous assets unchanged (compare R8 manifest and bytes).
+- Browser (Chromium set_content standalone build): observed 413/413 registry images loaded with positive natural width, initial level 1 and floor 1, UI quest claim and unlock floor 2, unlock floor 20, rainbow claim/upgrade, wish redemption, single-gem purchase and zero pageerrors. This run preceded final save-key isolation and minor text layout adjustment.
+- Final save-key isolation uses v9 storage with read-only migration from v8 if no v9 data exists. The subsequent browser restart/migration test with mocked localStorage timed out before completing; native browser reload and full regression are NOT verified. Do not infer PASS from the earlier UI test.
+- The game is offline, not tamper-proof. Values beyond screenshot evidence are remake design parameters. See R9_CLOUD_RULES.md.

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Khu Vườn Trên Mây — Zing Me HTML5 (1:1)</title>
+<link rel="icon" type="image/svg+xml" href="assets/ui/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="src/styles/base.css" />
+<link rel="stylesheet" href="src/styles/r7-theme.css" />
+<link rel="stylesheet" href="src/styles/refinements.css" />
+</head>
+<body>
+<div id="stage-scaler">
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1944" height="1188"></canvas>
+    <div id="custom-cursor"><img id="img-cursor-glove" class="glove-img" alt="" /><img id="img-cursor-held" class="held-item" alt="" /><span id="cursor-count" class="cursor-count"></span></div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+      <div class="load-wreath-wrap">
+        <img id="img-load-wreath" class="load-wreath-img" alt="" />
+        <img id="img-load-logo" class="load-logo-img" alt="Khu Vườn Trên Mây" />
+        <img id="img-load-jack" class="load-jack-img" alt="Jack" />
+        <img id="img-load-monkey" class="load-monkey-img" alt="Khỉ" />
+        <div class="load-bar-wrap">
+          <div id="load-bar-fill" class="load-bar-fill"></div>
+          <div id="load-bar-pct" class="load-bar-pct z-outline">0%</div>
+        </div>
+        <div class="load-tip z-outline">Bạn có thể nhấp vào một chậu trống để nâng cấp lên chậu cấp cao hơn.</div>
+      </div>
+      <button id="btn-enter-game" type="button">Vào Khu Vườn Trên Mây</button>
+    </div>
+
+    <!-- HUD OVERLAY -->
+    <div id="hud-layer">
+
+      <!-- Top-Left Avatar & Vertically Stacked Stats -->
+      <div id="top-left-hud" class="hud-interactive">
+        <div class="avatar-box" id="btn-profile-info" title="Thông tin nhà vườn">
+          <img id="img-avatar-frame" class="frame" alt="" />
+          <div class="avatar-char">亀</div>
+          <div class="level-pill" id="lbl-level">469</div>
+        </div>
+        <div class="stats-col">
+          <div class="stat-row z-outline"><img id="img-ico-coin" alt="" /><span id="lbl-gold">10.088.597</span></div>
+          <div class="stat-row z-outline"><img id="img-ico-clover" alt="" /><span id="lbl-clover">13.637</span></div>
+          <div class="stat-row z-outline" title="Z Coin"><img id="img-ico-star" alt="Z Coin" /><span id="lbl-xu">70 Z</span></div>
+          <div class="exp-bar-mini" title="Kinh nghiệm lên cấp"><div id="exp-bar-fill" class="exp-bar-mini-fill"></div></div>
+        </div>
+        <div class="left-float-icons">
+          <div class="left-float-row">
+            <button class="icon-btn" id="btn-trophy-info" title="Bảng Xếp Hạng Chủ Vườn"><img id="img-left-trophy" alt="Bảng xếp hạng" /></button>
+            <button class="icon-btn" id="btn-daily-quests" title="Nhiệm Vụ Hằng Ngày"><img id="img-daily-quest" alt="Nhiệm vụ hằng ngày" /></button>
+            <button class="icon-btn" id="btn-sound" title="Bật/Tắt nhạc nền & âm thanh"><img id="img-hud-potion" alt="Âm thanh" /></button>
+            <button class="icon-btn" id="btn-expedition-map" title="Vùng Đất Thần Thú & Đỉnh Băng Giá"><img id="img-expedition" alt="Vùng Đất Thần Thú" /></button>
+          </div>
+          <div class="left-icon-capsule" id="left-icon-capsule">
+            <button class="icon-btn" id="btn-left-play" title="Thu gọn / Mở rộng thanh công cụ"><img id="img-left-play" alt="Mở" /></button>
+            <button class="icon-btn cap-item" id="btn-left-clover" title="Nhận cỏ 4 lá may mắn"><img id="img-left-clover" alt="Cỏ 4 lá" /></button>
+            <button class="icon-btn cap-item" id="btn-left-gear" title="Điều khiển tự động & Cài đặt"><img id="img-left-gear" alt="Điều khiển tự động" /></button>
+            <button class="icon-btn cap-item" id="btn-left-couple" title="Ghé thăm bạn bè"><img id="img-left-couple" alt="Bạn bè" /></button>
+            <button class="icon-btn cap-item" id="btn-personal-skills" type="button" title="Năng Lực Cá Nhân"><img id="img-personal-skills" alt="Năng lực cá nhân" /></button>
+            <button class="icon-btn cap-item code-ticket-btn" id="btn-giftcode" type="button" title="Nhập Giftcode nhận quà"><img id="img-code-ticket" alt="CODE" /></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Event Text -->
+      <div id="top-banner" class="z-outline">Thu hoạch hôm nay: 150% điểm kinh nghiệm.</div>
+
+      <!-- Map-Specific Extra HUD -->
+      <div id="map-extra-hud" class="hud-interactive">
+        <div class="extra-chip hidden" id="chip-twilight-timer"><img id="img-twilight-timer" alt="Thời gian" /> <span id="lbl-timer">00:07:45</span></div>
+        <div class="extra-chip hidden" id="chip-twilight-net" title="Dùng Vợt bắt bọ"><img id="img-hud-net" alt="Vợt" /> <span id="lbl-net">104</span></div>
+        <div class="extra-chip hidden" id="chip-mush-heart"><img id="img-hud-heart" alt="Tim" /> <span>Lv.12</span></div>
+        <div class="extra-chip hidden" id="chip-mush-book"><img id="img-hud-book" alt="Sổ tay" /> <span>Nhiệm vụ (1)</span></div>
+      </div>
+
+      <!-- Top-Right Utility Stack -->
+      <div id="top-right-hud" class="hud-interactive">
+        <button class="icon-btn" id="btn-camera" title="Chụp ảnh Khu Vườn"><img id="img-hud-camera" alt="Chụp ảnh" /></button>
+        <button class="icon-btn" id="btn-xmas-gift" title="Quà Giáng Sinh Ấm Áp"><img id="img-hud-chest" alt="Quà" /><span class="icon-badge">2</span></button>
+        <button class="icon-btn" id="btn-lucky-cat" title="Mèo Thần Tài — Nhận vàng may mắn"><img id="img-pet-cat" alt="Mèo Thần Tài" /></button>
+      </div>
+
+      <!-- Right Navigation Sidebar (1:1 Pale-Green Glass Ovals) -->
+      <div id="right-nav" class="hud-interactive">
+        <button class="icon-btn shovel-btn" id="btn-shovel-tool" title="Xẻng làm vườn — Dọn cây"><img id="img-hud-shovel" alt="Xẻng" /></button>
+        <button class="icon-btn oval-btn" id="nav-btn-twilight" title="Vương Quốc Trên Mây"><img id="img-nav-kingdom" alt="Vương Quốc" /></button>
+        <button class="icon-btn oval-btn" id="nav-btn-clouds" title="Lên Tầng Mây Cao Nhất (Tầng 20)"><img id="img-nav-cloud" alt="Tầng Mây" /></button>
+        <button class="icon-btn oval-btn" id="nav-btn-up" title="Leo lên tầng mây trên"><img id="img-nav-up" alt="Lên" /></button>
+        <button class="icon-btn oval-btn" id="nav-btn-down" title="Xuống tầng mây dưới"><img id="img-nav-down" alt="Xuống" /></button>
+        <button class="icon-btn active-map" id="nav-btn-ground" title="Về Sân Mùa Đông"><img id="img-nav-home" alt="Về nhà" /></button>
+        <button class="icon-btn oval-btn" id="nav-btn-arena" title="Đấu Trường Chiến Binh Rau Củ"><img id="img-oval-butterfly" alt="Đấu Trường" /></button>
+        <button class="icon-btn" id="nav-btn-mushroom" title="Rừng Nấm Đêm"><img id="img-map-mushroom" alt="Rừng Nấm" /></button>
+        <button class="icon-btn cauldron-btn" id="btn-cauldron" title="Mở Tầng Mây 20"><img id="img-nav-cauldron" alt="Luyện Ngọc" /></button>
+      </div>
+
+      <div id="version-tag">0.9.9.3.2.0</div>
+
+      <!-- Arena Controls -->
+      <div id="arena-overlay" class="hud-interactive hidden">
+        <div class="arena-plaque-wrap">
+          <img id="img-arena-plaque" alt="" />
+          <div class="arena-plaque-title">Chiến Binh Đồng</div>
+          <div class="arena-plaque-score" id="lbl-arena-score">Điểm: 164</div>
+        </div>
+
+      </div>
+
+      <!-- 1:1 Classic Zing Me Arena Chest Popup Menu -->
+      <div id="arena-chest-menu" class="hud-interactive hidden">
+        <button class="chest-menu-btn blue" id="btn-chest-formation" type="button">Đội Hình</button>
+        <button class="chest-menu-btn green" id="btn-chest-upgrade" type="button">Nâng cấp</button>
+        <button class="chest-menu-btn gold" id="btn-chest-craft" type="button">Ghép trang bị</button>
+        <button class="chest-menu-btn blue" id="btn-chest-equip" type="button">Trang Bị</button>
+      </div>
+
+      <!-- Bottom Left: Farmer NPC + Cloud Bubble + Ornate Vine Pedestal (1:1 image_bfbdfc.png) -->
+      <div id="bottom-left-hud" class="hud-interactive">
+        <button id="farmer-npc-btn" type="button" title="Bấm để thu hoạch nhanh toàn bộ hoa chín!">
+          <div class="farmer-bubble"><img id="img-cloud-bubble" class="bubble-bg" alt="" /><span>Thu hoạch bạn ơi!</span></div>
+          <img id="img-npc-farmer" class="farmer-pic" alt="Nông dân" />
+        </button>
+        <div class="shop-pedestal-sprite">
+          <img id="img-shop-pedestal" class="pedestal-img" alt="Cửa hàng và Cài đặt" />
+          <button class="pedestal-hit-shop" id="btn-open-shop" type="button" title="Mở Cửa Hàng"></button>
+          <button class="pedestal-hit-house" id="btn-open-house" type="button" title="Tùy chọn Ngôi Nhà"></button>
+        </div>
+      </div>
+
+      <!-- Active Selection Pill -->
+      <div id="active-tool-pill" class="hud-interactive hidden">
+        <span id="active-tool-text">Đang chọn</span>
+        <button id="btn-clear-tool" type="button">Bỏ chọn</button>
+      </div>
+      <!-- Friend Garden Visit Banner -->
+      <div id="friend-visit-bar" class="hud-interactive hidden">
+        <span id="friend-visit-text">Đang thăm vườn bạn bè</span>
+        <button id="btn-leave-friend" type="button">Về Vườn Của Mình</button>
+      </div>
+      <!-- Mushroom Forest 5-Zone Switcher -->
+      <div id="mushroom-floor-bar" class="hud-interactive hidden">
+        <button type="button" class="mush-zbtn active" data-mfloor="1">1. Rừng Nấm</button>
+        <button type="button" class="mush-zbtn" data-mfloor="2">2. Suối Sinh Lực</button>
+        <button type="button" class="mush-zbtn" data-mfloor="3">3. Hồ Sò Ngọc</button>
+        <button type="button" class="mush-zbtn" data-mfloor="4">4. Hang Hoa</button>
+        <button type="button" class="mush-zbtn" data-mfloor="5">5. Nhà Đom Đóm</button>
+      </div>
+      <!-- Rich Dock Hover Tooltip -->
+      <div id="dock-tooltip"></div>
+
+      <!-- Bottom Center: 9 Classic Tabs + Blue Vine Dock -->
+      <div id="bottom-dock-wrap" class="hud-interactive">
+        <div id="toolbar-tabs">
+          <button class="tab-btn" data-tab="friends" title="Bạn bè"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-friends" alt="Bạn bè" /></button>
+          <button class="tab-btn" data-tab="pots" title="Chậu hoa"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-pots" alt="Chậu hoa" /></button>
+          <button class="tab-btn active" data-tab="seeds" title="Hạt giống"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-seeds" alt="Hạt giống" /></button>
+          <button class="tab-btn" data-tab="fert" title="Phân bón"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-fert" alt="Phân bón" /></button>
+          <button class="tab-btn" data-tab="bugs" title="Sâu bọ & Chăm sóc"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-pets" alt="Sâu bọ & Chăm sóc" /></button>
+          <button class="tab-btn" data-tab="gifts" title="Quà tặng"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-gifts" alt="Quà tặng" /></button>
+          <button class="tab-btn" data-tab="decor" title="Trang trí & Sự kiện"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-decor" alt="Trang trí & Sự kiện" /></button>
+          <button class="tab-btn" data-tab="crate" title="Kho đồ"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-crate" alt="Kho đồ" /></button>
+          <button class="tab-btn" id="btn-tab-undo" title="Bỏ chọn"><img class="tab-bg tab-bg-normal" alt="" /><img class="tab-bg tab-bg-active" alt="" /><img class="tab-ico" id="img-tab-undo" alt="Bỏ chọn" /></button>
+        </div>
+        <div id="dock-tray-outer">
+          <img id="dock-tray-bg" alt="" />
+          <button id="btn-dock-min" type="button" title="Thu gọn / Mở khay đồ"></button>
+          <button id="btn-dock-prev" type="button" title="Cuộn sang trái"><img id="img-dock-prev" alt="Trước" /></button>
+          <div id="dock-tray"></div>
+          <button id="btn-dock-next" type="button" title="Cuộn sang phải"><img id="img-dock-next" alt="Tiếp" /></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING POT ACTION MENU (1:1 image_6dae2b.png) -->
+    <div id="pot-action-menu" class="hidden"></div>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal-backdrop" class="hidden">
+      <div id="modal-box" class="kvtm-modal"></div>
+    </div>
+  </div>
+</div>
+
+<script src="src/assets/registry.js"></script>
+<script src="src/core/runtime.js"></script>
+<script src="src/platform/audio.js"></script>
+<script src="src/data/catalogs.js"></script>
+<script src="src/core/state.js"></script>
+<script src="src/gameplay/mushroom-machines.js"></script>
+<script src="src/gameplay/garden-init.js"></script>
+<script src="src/ui/hud-dock.js"></script>
+<script src="src/gameplay/garden-actions.js"></script>
+<script src="src/gameplay/arena.js"></script>
+<script src="src/ui/shop-and-dialogs.js"></script>
+<script src="src/render/canvas-context.js"></script>
+<script src="src/ui/upgrade-and-activities.js"></script>
+<script src="src/render/sprites.js"></script>
+<script src="src/render/game-loop.js"></script>
+<script src="src/input/pointer.js"></script>
+<script src="src/input/controls.js"></script>
+<script src="src/core/progression.js"></script>
+<script src="src/core/cloud-progression.js"></script>
+<script src="src/gameplay/farming.js"></script>
+<script src="src/core/persistence.js"></script>
+<script src="src/core/bootstrap.js"></script>
+<script src="src/ui/r7-art-renderer.js"></script>
+</body>
+</html>
