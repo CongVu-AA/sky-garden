@@ -1,5 +1,5 @@
 // R8 local save. Origin-specific; no remote sync or anti-cheat promises.
-const SAVE_KEY='kvtm_save_v13', BACKUP_KEY=SAVE_KEY+'_backup';
+const SAVE_KEY='kvtm_save_v14', BACKUP_KEY=SAVE_KEY+'_backup';
 const SAVE_FIELDS=['level','exp','expNext','gold','clover','xu','arenaScore','netEnergy','twilightSec','kingdomBoostActive','floor20Unlocked','cloudProgress','houseStyle','bgTheme','houseTint','inventory','floors','monkeys','friendGardens','friendActions','twilightSlots','kingdomStars','kingdomFairy','mushroomSlots','mushroomFloor2','mushroomDecors','pearlClams','greenhouseSlots','mushMachines','roomFireflies','fireflyEggSec','fireflyCount','alchemyFlowers','goatBlessed','xmasGiftClaimed','mineReadyAt','mineCart','forestTrees','ores','flyingGifts','battle','droppedCoins','butterflies','stats','questsClaimed','redeemedCodes','wheelFreeLeft','questRound','autoCtrl','personalSkills','expedition','daily','map','floorBottom','mushroomFloor','activeTab','forestBoss','lastBugSpawnAt','toolMult','career'];
 let saveReady=false, lastSavePayload='', saveWarningShown=false, saveBlocked=false, saveSource=null, lastSavedRaw=null, saveQueued=false, lastSaveAt=0, lastSaveError='', restoredFromBackup=false;
 function snapshotProgress(){const state={}; for(const k of SAVE_FIELDS) if(STATE[k]!==undefined) state[k]=STATE[k]; return {state,warehouse:Object.fromEntries(WAREHOUSE_ITEMS.map(w=>[w.id,w.count]))};}
@@ -10,7 +10,7 @@ function writeProgress(){
  try{const payload=JSON.stringify(snapshotProgress()); const prior=localStorage.getItem(SAVE_KEY);
  if(prior!==lastSavedRaw){saveBlocked=true;lastSaveError='Bản lưu đã thay đổi ở tab khác';showToast('Bản lưu đã đổi ở tab khác. Hãy tải lại trang.');return false;}
  if(payload===lastSavePayload)return true;
- const envelope={version:13,savedAt:Date.now(),payload:JSON.parse(payload)};
+ const envelope={version:14,savedAt:Date.now(),payload:JSON.parse(payload)};
  if(!validSave(envelope))throw new Error('Invalid runtime snapshot');
  // Never copy a corrupt primary over the last known good backup.
  if(parseProgress(prior))localStorage.setItem(BACKUP_KEY,prior);
@@ -19,7 +19,7 @@ function writeProgress(){
  }catch(e){lastSaveError='Không thể ghi dữ liệu vào trình duyệt';if(!saveWarningShown){saveWarningShown=true;console.warn('KVTM save failed',e);try{showToast('Không thể lưu game. Hãy xuất bản lưu trong Hồ sơ.');}catch(_){}}return false;}
 }
 function exportProgress(){
- const envelope={version:13,savedAt:Date.now(),payload:snapshotProgress()};
+ const envelope={version:14,savedAt:Date.now(),payload:snapshotProgress()};
  if(!validSave(envelope)){showToast('Dữ liệu hiện tại không hợp lệ.');return;}
  const url=URL.createObjectURL(new Blob([JSON.stringify(envelope,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='KVTM-save-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -31,7 +31,7 @@ async function importProgress(file){
  try{const previous=localStorage.getItem(SAVE_KEY);if(parseProgress(previous))localStorage.setItem(BACKUP_KEY,previous);localStorage.setItem(SAVE_KEY,raw);saveBlocked=true;location.reload();return true;}catch(_){showToast('Không thể ghi bản lưu.');return false;}
 }
 function validSave(o){
- const s=o?.payload?.state;if(![8,9,10,11,12,13].includes(o?.version)||!Number.isFinite(o.savedAt)||!s)return false;
+ const s=o?.payload?.state;if(![8,9,10,11,12,13,14].includes(o?.version)||!Number.isFinite(o.savedAt)||!s)return false;
  for(const k of ['gold','clover','xu','level','exp','expNext'])if(!Number.isSafeInteger(s[k])||s[k]<0)return false;
  if(s.level<1||!Number.isInteger(s.level)||s.expNext<1||!s.inventory||!s.floors||!s.mushMachines)return false;
  if(!Object.values(s.inventory).every(n=>Number.isSafeInteger(n)&&n>=0))return false;
@@ -59,13 +59,14 @@ function validSave(o){
   if(![...Object.values(s.floors).flat(),...s.twilightSlots,...s.mushroomSlots,...s.mushroomFloor2,...s.greenhouseSlots].every(validSlot))return false;
   if(!Object.values(s.friendGardens).every(g=>record(g)&&record(g.floors)&&[1,2].every(f=>Array.isArray(g.floors[f])&&g.floors[f].length===9&&g.floors[f].every(validSlot))&&record(g.monkeys)))return false;
  }
- if(o.version>=13){const b=s.career.farming;if(!b||!Number.isSafeInteger(b.upgradeAttempts)||b.upgradeAttempts<0)return false;for(const [k,cat] of [['harvests',SEEDS],['forged',POTS]]){const v=b[k];if(!v||typeof v!=='object'||Array.isArray(v)||!Object.entries(v).every(([id,n])=>Object.hasOwn(cat,id)&&Number.isSafeInteger(n)&&n>=0))return false;}}
+ if(o.version>=14 && !validOrders(s.daily.orders,s.daily.date))return false;
+ if(o.version>=13){const b=s.career.farming;if(b?.misses!==undefined&&(!b.misses||typeof b.misses!=='object'||Array.isArray(b.misses)||!Object.entries(b.misses).every(([id,n])=>POTS[id]?.next&&Number.isInteger(n)&&n>=0&&n<=4)))return false;if(!b||!Number.isSafeInteger(b.upgradeAttempts)||b.upgradeAttempts<0)return false;for(const [k,cat] of [['harvests',SEEDS],['forged',POTS]]){const v=b[k];if(!v||typeof v!=='object'||Array.isArray(v)||!Object.entries(v).every(([id,n])=>Object.hasOwn(cat,id)&&Number.isSafeInteger(n)&&n>=0))return false;}}
  return true;
 }
 function restoreProgress(){
  let loaded=null,hadSave=false;
  try{lastSavedRaw=localStorage.getItem(SAVE_KEY);
- for(const keys of [[SAVE_KEY,BACKUP_KEY],['kvtm_save_v12','kvtm_save_v12_backup'],['kvtm_save_v11','kvtm_save_v11_backup'],['kvtm_save_v10','kvtm_save_v10_backup'],['kvtm_save_v9','kvtm_save_v9_backup'],['kvtm_save_v8','kvtm_save_v8_backup']]){
+ for(const keys of [[SAVE_KEY,BACKUP_KEY],['kvtm_save_v13','kvtm_save_v13_backup'],['kvtm_save_v12','kvtm_save_v12_backup'],['kvtm_save_v11','kvtm_save_v11_backup'],['kvtm_save_v10','kvtm_save_v10_backup'],['kvtm_save_v9','kvtm_save_v9_backup'],['kvtm_save_v8','kvtm_save_v8_backup']]){
   const candidates=keys.map(key=>({key,raw:localStorage.getItem(key)}));if(!candidates.some(x=>x.raw))continue;
   hadSave=true;for(const c of candidates){const o=parseProgress(c.raw);if(o){loaded=o;saveSource=c.key;restoredFromBackup=c.key.endsWith('_backup');lastSaveAt=o.savedAt;break;}}break;
  }
@@ -83,7 +84,7 @@ function restoreProgress(){
  if(STATE.map!=="ground"&&STATE.map!=="clouds"&&STATE.level<(MAP_LEVELS[STATE.map]||1))STATE.map="ground";
  if(STATE.map==="mushroom")STATE.mushroomFloor=Math.max(1,Math.min(STATE.mushroomFloor||1,maxMushroomFloor()));
  STATE.floorBottom=Math.max(1,Math.min(STATE.floorBottom,maxCloudFloor()));
- syncDaily();settlePendingCoins(Date.now(),true);saveReady=true;writeProgress();
+ ordersToday();settlePendingCoins(Date.now(),true);saveReady=true;writeProgress();
  window.addEventListener('storage',e=>{if(e.key===SAVE_KEY&&e.newValue!==lastSavedRaw){saveBlocked=true;showToast('Tab khác đã lưu game. Tải lại trước khi tiếp tục.');}});
  window.addEventListener('pagehide',writeProgress);document.addEventListener('visibilitychange',()=>{if(document.hidden)writeProgress();});
  setInterval(()=>{if(syncDaily())updateHUD();if(settlePendingCoins())updateHUD();writeProgress();},5000);

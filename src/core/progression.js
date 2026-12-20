@@ -11,6 +11,7 @@ function dayKey(now=Date.now()) { const d=new Date(now); return `${d.getFullYear
 function syncDaily(now=Date.now()) {
  const day=dayKey(now); if (STATE.daily?.date && STATE.daily.date >= day) return false;
  STATE.daily={date:day,baseline:{...STATE.stats},photoClaims:0,giftClaims:0,arenaAttempts:0,friendClaims:0};
+ STATE.daily.orders=newOrders();
  STATE.questsClaimed={}; STATE.friendActions={}; if(STATE.career){STATE.career.questBaseline={...STATE.stats};STATE.career.wheelPaid=0;} STATE.flyingGifts?.forEach(g=>g.alive=true);STATE.netEnergy=Math.max(STATE.netEnergy,30); STATE.wheelFreeLeft=1; STATE.questRound=1;
  if(STATE.expedition) STATE.expedition.freeLeft=3;
  return true;
@@ -19,7 +20,7 @@ function claimFriendAction(){syncDaily();if((STATE.daily.friendClaims||0)>=10){s
 function dailyProgress(stat) { return Math.max(0,(STATE.stats[stat]||0)-(STATE.daily?.baseline?.[stat]||0)); }
 const WARRIOR_BASE={war_tomato:[672,185],war_potato:[710,170],war_cucumber:[640,198],war_eggplant:[690,180],war_onion:[660,190]};
 function warriorCombatStats(w){const [hp,atk]=WARRIOR_BASE[w.id]||[672,185];const g=w.gear||{};const baseHp=Math.floor(hp*(1+(w.lvl-1)*0.10)),baseAtk=Math.floor(atk*(1+(w.lvl-1)*0.08));return {baseHp,baseAtk,hp:baseHp+['helm','armor','gem1','gem2','gem3','gem4'].reduce((n,k)=>n+(g[k]||0)*145,0),atk:baseAtk+(g.weapon||0)*55+((g.gem1||0)+(g.gem3||0))*26};}
-const SEED_LEVELS={flw_purple:1,flw_pink:1,flw_snow:5,flw_rose:8,flw_sunflower:12,flw_red:19,flw_flame:24,crop_onion:15,crop_tomato:18,crop_cucumber:22,crop_monster:8,flw_jelly:10,flw_coral:14};
+const SEED_LEVELS={...Object.fromEntries(GARDEN_CROPS.map(s=>[s.id,s.level])),flw_purple:1,flw_pink:1,flw_snow:5,flw_rose:8,flw_sunflower:12,flw_red:19,flw_flame:24,crop_onion:15,crop_tomato:18,crop_cucumber:22,crop_monster:8,flw_jelly:10,flw_coral:14};
 function canUseSeed(id){return STATE.level>=(SEED_LEVELS[id]||1);}
 function initCareer() {
  Object.assign(STATE,{level:1,exp:0,expNext:expRequired(1),gold:6000,clover:0,xu:0,arenaScore:0,netEnergy:30,twilightSec:0,kingdomBoostActive:false,fireflyCount:0,fireflyEggSec:60,questRound:1,ores:{copper:0,silver:0,gold:0}});
@@ -89,7 +90,7 @@ function maxMushroomFloor(){return MUSH_FLOOR_LEVELS.reduce((m,l,i)=>STATE.level
 function canEnterMushroomFloor(f){if(!Number.isInteger(f)||f<1||f>5)return false;if(STATE.level<MUSH_FLOOR_LEVELS[f]){showToast(`Khu ${f} mở ở cấp ${MUSH_FLOOR_LEVELS[f]}.`);return false;}return true;}
 
 // R11 — remake balance, not verified historical rates. Existing owned goods are never confiscated.
-function potRequired(id){const i=POT_UPGRADE_CHAIN.indexOf(id);return i<=0?1: i<=4?[1,5,10,15,20][i]:25+(i-5)*5;}
+function potRequired(id){if(POTS[id]?.family)return POTS[id].required;const i=POT_UPGRADE_CHAIN.indexOf(id);return i<=0?1: i<=4?[1,5,10,15,20][i]:25+(i-5)*5;}
 function itemRequired(id){return SEEDS[id]?SEED_LEVELS[id]||1:POTS[id]?potRequired(id):1;}
 function canBuyGardenItem(id){return !STATE.visitingFriend&&STATE.level>=itemRequired(id);}
 function updateSlotRate(slot){if(slot.seed)getGrowthProgress(slot);}
@@ -103,8 +104,87 @@ const STORY=Object.freeze([
  {title:'Vườn hoa khỏe mạnh',level:5,stat:'cropHarvested',target:30,gold:800,item:['flw_snow',3]},
  {title:'Người thợ làm vườn',level:8,stat:'potsUpgraded',target:1,gold:1200,item:['fert_2',1]},
  {title:'Tiến lên tầng mây thứ ba',level:15,floor:3,gold:2000,item:['pot_clay',1]},
- {title:'Nhà vườn trưởng thành',level:30,floor:4,gold:3500,item:['fert_3',2]}
+ {title:'Nhà vườn trưởng thành',level:30,floor:4,gold:3500,item:['fert_3',2]},
+ ...Array.from({length:16},(_,i)=>{
+   const floor=i+5, stat=['planted','watered','cropHarvested','fertilized'][i%4];
+   const title=['Gieo mầm','Tưới vườn','Thu hoạch','Bón phân'][i%4];
+   return [
+     {title:title+' trên đường lên tầng '+floor,get level(){return floorRequired(floor-1)},stat,
+      target:stat==='fertilized'?3+i:floor*2,gold:floor*450,item:['fert_2',2]},
+     {title:floor===20?'Đỉnh trời Ngũ Sắc':'Mở tầng mây '+floor,get level(){return floorRequired(floor)},
+      floor,gold:floor*900,item:['fert_3',Math.ceil(floor/4)]}
+   ];
+ }).flat()
 ]);
+
+// Orders count newly gathered produce. Inventory seeds are never debited.
+function newOrders(){
+ const pool=Object.keys(SEEDS).filter(id=>itemRequired(id)<=STATE.level);
+ const date=STATE.daily.date;
+ const offset=Math.floor(Date.parse(date+'T00:00:00Z')/86400000)%pool.length;
+ return {date,items:Array.from({length:3},(_,i)=>({
+   seed:pool[(offset+i)%pool.length],count:0,paid:false
+ })),bonus:false};
+}
+function orderGoal(i){return [2,3,5][i];}
+function validOrders(o,date){
+ return !!o && o.date===date && Array.isArray(o.items)&&o.items.length===3 &&
+ o.items.every((r,i)=>r && typeof r.seed==='string' && Object.hasOwn(SEEDS,r.seed) &&
+ Number.isInteger(r.count)&&r.count>=0&&r.count<=orderGoal(i)&&typeof r.paid==='boolean'&&
+ (!r.paid||r.count===orderGoal(i))) && typeof o.bonus==='boolean' &&
+ (!o.bonus||o.items.every(r=>r.paid));
+}
+function ordersToday(){
+ syncDaily();
+ if(!STATE.daily.orders) STATE.daily.orders=newOrders();
+ return STATE.daily.orders;
+}
+function packHarvest(id){
+ if(STATE.visitingFriend)return;
+ const list=ordersToday().items;
+ const i=list.findIndex((r,j)=>r.seed===id&&r.count<orderGoal(j));
+ if(i>=0)list[i].count++;
+}
+function orderPay(i){return [300,550,1000][i];}
+function deliverOrder(date,i){
+ const o=ordersToday();
+ if(o.date!==date||STATE.visitingFriend||saveBlocked||!saveReady)return false;
+ const r=o.items[i], oldGold=STATE.gold, oldClover=STATE.clover;
+ if(i===3){
+   if(o.bonus||!o.items.every(x=>x.paid))return false;
+   o.bonus=true; STATE.clover+=3;
+ }else{
+   if(!Number.isInteger(i)||!r||r.paid||r.count!==orderGoal(i))return false;
+   r.paid=true; STATE.gold+=orderPay(i);
+ }
+ if(writeProgress())return true;
+ if(i===3)o.bonus=false;else r.paid=false;
+ STATE.gold=oldGold;STATE.clover=oldClover;return false;
+}
+function openOrders(){
+ const o=ordersToday(), all=o.items.every(r=>r.paid);
+ const rows=o.items.map((r,i)=>{
+   const seed=SEEDS[r.seed], goal=orderGoal(i);
+   return `<div class="parcel">${inlineIco(seed.sprite,44)}
+   <div><b>${seed.name}</b><div class="parcel-track"><i style="width:${r.count/goal*100}%"></i></div>
+   ${r.count}/${goal} cây • ${fmt(orderPay(i))} vàng</div>
+   <button class="kvtm-btn gold" data-order="${i}" ${r.paid||r.count<goal?'disabled':''}>${r.paid?'Đã giao':'Giao'}</button></div>`;
+ }).join('');
+ showModal(`<div class="kvtm-modal-header">Đơn hàng trên mây</div>
+ <section id="parcels"><div>Thu hoạch để đóng gói lần lượt từ trên xuống. Đổi đơn lúc 0 giờ.</div>
+ ${rows}<footer><button class="kvtm-btn blue" id="to-daily">Hằng ngày</button>
+ <button class="kvtm-btn gold" data-order="3" ${!all||o.bonus?'disabled':''}>${o.bonus?'Đã nhận':'Thưởng đủ 3 đơn'} · 3 Cỏ 4 Lá</button></footer></section>`);
+ document.querySelector('#to-daily').onclick=openQuestsModal;
+ document.querySelectorAll('#parcels [data-order]').forEach(btn=>btn.onclick=()=>{
+   const i=Number(btn.dataset.order);
+   if(deliverOrder(o.date,i)){
+     updateHUD();showToast(i===3?'+3 Cỏ 4 Lá':'+'+fmt(orderPay(i))+' Vàng');
+   }else if(o.date!==STATE.daily.date)showToast('Đã đổi đơn ngày mới.');
+   else if(STATE.visitingFriend)showToast('Hãy về vườn nhà để giao đơn.');
+   openOrders();
+ });
+}
+
 function storyStatus(){const c=STATE.career.story,q=STORY[c.chapter];if(!q)return null;const progress=q.floor?Math.min(q.floor,maxCloudFloor()):Math.min(q.target,Math.max(0,(STATE.stats[q.stat]||0)-(c.base[q.stat]||0)));const target=q.floor||q.target;return {...q,progress,target,ready:!STATE.visitingFriend&&STATE.level>=q.level&&progress>=target};}
 function claimStory(){const q=storyStatus();if(!q?.ready)return false;STATE.career.story.chapter++;STATE.career.story.base={...STATE.stats};STATE.gold+=q.gold;if(q.item)STATE.inventory[q.item[0]]=(STATE.inventory[q.item[0]]||0)+q.item[1];return true;}
 function refreshButterflies(now=Date.now()){for(const b of STATE.butterflies)if(!b.alive&&(!b.respawnAt||now>=b.respawnAt)){b.alive=true;b.respawnAt=0;}}

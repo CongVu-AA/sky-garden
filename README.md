@@ -1,3 +1,13 @@
+# KVTM R14 — Vườn mây và chậu 12 con giáp
+
+- Mở `index.html` qua máy chủ web hoặc chạy `RUN_GAME.bat` trên Windows.
+- Mở `chau.html?bo=giap` để xem 12 dòng chậu và `chau.html?bo=ti-than` để trồng thử trên Bạch Xà và Kim Hầu.
+- Bản lưu trình duyệt dùng khóa `kvtm_save_v14`. Giữ nguyên địa chỉ và trình duyệt khi nâng cấp từ R13.
+- Chạy `python tools/verify.py` để kiểm tra tài nguyên, sau đó chạy `python tools/build.py` để tạo `dist/KVTM.html`.
+- Kiểm tra bằng Node.js với `node tests/pots.cjs`, `node tests/atelier.cjs`, `node tests/planter.cjs` và `node tests/gifts.cjs`.
+
+---
+
 # KVTM R13 — Advanced Farming
 
 Chạy `RUN_GAME.bat` và mở http://127.0.0.1:8788/ bằng cùng Chrome/profile như R12. Tự nhập bản lưu hợp lệ v12/v11/v10/v9/v8, giữ nguyên khóa cũ. Hãy xuất JSON từ Hồ sơ trước khi cập nhật. Không chạy đồng thời nhiều tab hoặc server cũ.

@@ -66,16 +66,18 @@ function openKingdomModal() {
   });
 }
 
-function openShopModal(cat = "pots", page = 0) {
+function openShopModal(cat = "pots", page = 0, family = "") {
   SFX.click();
   const cats = [
-    { key: "pots",  label: "Chậu",      icon: "pot_clay",       list: Object.values(POTS) },
-    { key: "seeds", label: "Hạt giống", icon: "flw_pink",       list: Object.values(SEEDS) },
+    { key: "pots",  label: "Chậu",      icon: "pot_clay",       list: [...SERIES_POTS.slice(99),...SERIES_POTS.slice(59,99),...SERIES_POTS.slice(44,59),...SERIES_POTS.slice(16,44),...SERIES_POTS.slice(0,16),...Object.values(POTS).filter(p=>!p.family)] },
+    { key: "seeds", label: "Hạt giống", icon: "flw_pink",       list: [...GARDEN_CROPS.slice(12),...GARDEN_CROPS.slice(0,12),...Object.values(SEEDS).filter(s=>!s.care)] },
     { key: "fert",  label: "Phân bón",  icon: "fert_6",         list: Object.values(FERTILIZERS) },
     { key: "decor", label: "Trang trí", icon: "dec_clover",     list: [...Object.values(DECORS),...Object.values(MUSH_DECORS)] },
     { key: "gems",  label: "Đặc biệt",  icon: "gem_divine", list: [...Object.values(SPECIAL_ITEMS),...Object.values(GUARDIAN_PETS),...Object.values(CARE_ITEMS).filter(it=>!SPECIAL_ITEMS[it.id]&&it.priceGold>0)] }
   ];
   const cur = cats.find(c => c.key === (cat==="special"?"gems":cat)) || cats[0];
+  if(cur.key==='seeds')cur.list=orderedSeeds(cur.list,family||'fresh');else if(cur.key!=='pots')family='';
+  if(cur.key==='pots'&&family)cur.list=cur.list.filter(p=>family==='classic'?!p.family:p.family===family);
   const perPage = 10;
   const totalPages = Math.max(1, Math.ceil(cur.list.length / perPage));
   const p = Math.max(0, Math.min(page, totalPages - 1));
@@ -92,12 +94,17 @@ function openShopModal(cat = "pots", page = 0) {
           </button>
         `).join("")}
       </div>
+      ${cur.key==='seeds'?seedMenu(family||'fresh'):''}
+      ${cur.key==='pots'?`<select id="pot-range" aria-label="Chọn dòng chậu">
+        <option value="">Tất cả chậu</option>
+        ${[...POT_FAMILIES.slice(22),...POT_FAMILIES.slice(14,22),...POT_FAMILIES.slice(11,14),...POT_FAMILIES.slice(4,11),...POT_FAMILIES.slice(0,4)].map(([code,label])=>`<option ${family===label?'selected':''}>${label}</option>`).join('')}
+        <option value="classic" ${family==='classic'?'selected':''}>Chậu gốc</option></select>`:''}
     </div>
     <button type="button" class="shop-page-arrow left" id="shop-prev" ${p <= 0 ? "disabled" : ""} title="Trang trước"><img src="${ASSET_DATA.ui_btn_arrow}" alt="<" /></button>
     <button type="button" class="shop-page-arrow right" id="shop-next" ${p >= totalPages - 1 ? "disabled" : ""} title="Trang sau"><img src="${ASSET_DATA.ui_btn_arrow}" alt=">" /></button>
     <div class="shop-classic-grid">
       ${slice.map(it => `
-        <div class="shop-sun-card" data-buy-id="${it.id}" data-buy-cat="${cur.key}" title="${it.name}">
+        <div class="shop-sun-card" data-buy-id="${it.id}" data-buy-cat="${cur.key}" title="${it.family?it.desc:it.name}">
           <div class="shop-price-pill">
             ${it.rewardOnly ? "Phần thưởng" : ""}
             ${it.priceGold ? `<div>${inlineIco("ico_coin", 13)}${fmt(it.priceGold)}</div>` : ""}
@@ -105,19 +112,21 @@ function openShopModal(cat = "pots", page = 0) {
             ${it.priceXu ? `<div class="xu-line">${(it.priceGold || it.priceClover) ? '<span style="font-size:9px;opacity:0.8;margin-right:2px;font-weight:700;">hoặc</span>' : ""}${inlineIco("ico_zing_xu", 13)}${it.priceXu}</div>` : ""}
           </div>
           <img class="sun-item-pic" src="${ASSET_DATA[it.sprite]}" alt="${it.name}" />
-          <div class="shop-sun-name">${it.name}${STATE.level<itemRequired(it.id)?` · Cấp ${itemRequired(it.id)}`:""}</div>
+          <div class="shop-sun-name">${it.name}${it.family?' · '+(it.tier+1)+'/'+it.maxTier:''}${STATE.level<itemRequired(it.id)?` · Cấp ${itemRequired(it.id)}`:""}</div>
         </div>
       `).join("")}
     </div>
-    <div class="shop-page-dots">${cur.label} • Trang ${p + 1} / ${totalPages} • Bấm vào vật phẩm để mua</div>
+    <div class="shop-page-dots">${cur.label} • Trang ${p + 1} / ${totalPages} • ${cur.key==="pots"&&family!=="classic"&&(family||p<15)?"3 / 5 / 7 chậu cùng dòng trên một tầng tăng 5 / 8 / 12% Vàng và EXP":"Bấm vào vật phẩm để mua"}</div>
   `, false, "shop-classic");
 
+  document.getElementById('seed-order')?.addEventListener('change',e=>openShopModal('seeds',0,e.target.value));
+  document.getElementById('pot-range')?.addEventListener('change',e=>openShopModal('pots',0,e.target.value));
   document.querySelectorAll("[data-shop-cat]").forEach(b => b.addEventListener("click", () => openShopModal(b.dataset.shopCat, 0)));
-  document.querySelectorAll("[data-buy-id]").forEach(c => c.addEventListener("click", () => openBuyModal(c.dataset.buyId, c.dataset.buyCat, p)));
+  document.querySelectorAll("[data-buy-id]").forEach(c => c.addEventListener("click", () => openBuyModal(c.dataset.buyId, c.dataset.buyCat, p, ()=>openShopModal(cur.key,p,family))));
   const prevBtn = document.getElementById("shop-prev");
   const nextBtn = document.getElementById("shop-next");
-  if (prevBtn) prevBtn.addEventListener("click", () => openShopModal(cur.key, p - 1));
-  if (nextBtn) nextBtn.addEventListener("click", () => openShopModal(cur.key, p + 1));
+  if (prevBtn) prevBtn.addEventListener("click", () => openShopModal(cur.key, p - 1,family));
+  if (nextBtn) nextBtn.addEventListener("click", () => openShopModal(cur.key, p + 1,family));
 }
 
 function openBuyModal(id, catKey, backPage = 0, returnTo = null) {

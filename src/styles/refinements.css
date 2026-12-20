@@ -65,3 +65,25 @@
 #modal-box .farm-row b{display:block;font-size:11px;line-height:1.25;}
 #modal-box .farm-row small{display:block;font-size:10px;color:#d4eff7;line-height:1.25;overflow-wrap:anywhere;}
 #modal-box .farm-count{color:#d4f7a5;font-size:13px;font-weight:bold;}
+
+#modal-box .nursery{color:white;text-align:center;font:bold 13px/1.35 Arial}
+.nursery nav,.nursery footer,.nursery header{display:flex;align-items:center;justify-content:center;gap:7px}
+.nursery header,.nursery article{background:#074477bb;border-radius:12px;padding:6px;margin:5px 0}
+.nursery header img{width:66px;height:64px;object-fit:contain}
+.nursery strong{color:#ffec88}
+.nursery small{display:block;font-size:11px}
+.nursery section{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0}
+#modal-box .nursery .bud{background:linear-gradient(#fffce3,#ffdc98);border-radius:10px;border:2px solid #b57630;color:#693911;cursor:pointer;font:bold 11px/1.12 Arial;min-width:0;padding:3px 1px;height:89px}
+#modal-box .nursery .bud[aria-pressed=true],#modal-box .nursery .bud:hover{background:#deffa3;border-color:#6bc632;box-shadow:inset 0 0 0 2px #fff}
+.nursery .bud img{display:block;margin:auto;width:45px;height:43px;object-fit:contain}
+.nursery .bud span{display:block;min-height:25px}
+.nursery select{color:#63350b;font:bold 12px Arial;background:#fff2cb;border-radius:7px;padding:5px}
+#modal-box .nursery .kvtm-btn{padding:5px 10px;font-size:12px}
+
+#modal-box .pot-stages{display:flex;justify-content:center;gap:4px}
+#modal-box .pot-stages button{min-width:0;flex:1;max-width:70px;cursor:pointer;background:#d2ecff;border:2px solid #90c8ee;border-radius:10px;color:#144267;font:bold 11px Arial;padding:2px 0 5px}
+#modal-box .pot-stages .using{background:#d4ffaf;border-color:#79c341;color:#246126}
+#modal-box .pot-stages .later{background:#fff0aa;border-color:#ffbe3b;color:#884414}
+#modal-box .pot-stages button:hover{border-color:white;box-shadow:0 0 6px #fff}
+.pot-stages img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.stage-help{font-size:11px;color:white;margin:4px 0}

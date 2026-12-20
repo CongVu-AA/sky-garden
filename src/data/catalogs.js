@@ -127,3 +127,105 @@ const FRIENDS = [
   { rank: 8, name: "Cà Tím Phù Thủy", lvl: 497, sprite: "war_eggplant" }
 ];
 
+
+// The independent ranges share a tier schedule, never cross into another family.
+const POT_FAMILIES = [
+ ['grove','Rừng Ngọc',['Hạt Sồi','Lá Biếc','Bướm Ngọc','Khổng Tước'],[1,6,16,36],[[6,6],[17,17],[28,28],[44,44]]],
+ ['tide','Biển Xanh',['Sóng Xanh','Ngọc Trai','San Hô','Hải Mã'],[4,12,25,50],[[7,16],[16,30],[29,45],[48,73]]],
+ ['ember','Lửa Hồng',['Bí Cam','Phong Đỏ','Hồng Diệm','Phượng Đỏ'],[8,18,35,65],[[24,13],[39,22],[59,36],[88,58]]],
+ ['nova','Ngân Hà',['Sao Tím','Trăng Khuyết','Cực Quang','Thiên Hà'],[12,30,60,100],[[24,25],[42,44],[71,70],[91,94]]],
+ ['earth','Gốm Mộc',['Dây Thường Xuân', 'Bọ Rùa', 'Sóc Nâu', 'Cáo Mùa Thu'],[1,5,14,28],[[7,4],[19,12],[32,21],[46,33]]],
+ ['blue','Hồ Sen',['Sóng Lam', 'Cá Chép', 'Sen Chuồn', 'Song Hạc'],[3,10,24,44],[[8,12],[19,26],[34,44],[52,64]]],
+ ['jade','Ngọc Bích',['Chồi Non', 'Ếch Lá', 'Sen Ngọc', 'Công Xanh'],[6,15,32,58],[[17,18],[27,30],[44,48],[65,70]]],
+ ['reed','Rừng Nấm',['Nấm Gỗ', 'Ong Mật', 'Thỏ Trắng', 'Nhà Nấm'],[2,8,20,40],[[5,11],[12,23],[24,40],[42,60]]],
+ ['ink','Đêm Sao',['Sao Rơi', 'Trăng Ngủ', 'Cú Tuyết', 'Kỳ Lân'],[16,38,75,120],[[32,28],[54,46],[82,72],[99,91]]],
+ ['rosebud','Xuân Hồng',['Anh Đào','Dâu Hồng','Bướm Xuân','Song Nga'],[1,9,22,48],[[4,8],[16,24],[30,41],[49,69]]],
+ ['reef','Thủy Cung',['Bọt Biển','Ốc Vàng','Cá Heo','Hải Long'],[10,27,54,95],[[26,21],[43,35],[68,58],[94,82]]],
+ ['autumn','Mùa Gặt',['Bông Lúa','Táo Chín','Nhím Nâu','Gấu Mật','Hươu Vàng'],[1,6,15,32,60],[[8,4],[21,12],[35,22],[54,37],[79,57]]],
+ ['snowcap','Tuyết Mai',['Sương Giá','Hoa Tuyết','Cánh Cụt','Hải Cẩu','Cáo Tuyết'],[3,10,25,48,80],[[7,13],[15,28],[29,48],[48,72],[67,92]]],
+ ['fest','Hội Xuân',['Đèn Lồng','Mai Phú Quý','Mèo May Mắn','Lân Đỏ','Kim Long'],[7,18,38,72,125],[[20,19],[33,31],[49,48],[77,75],[99,98]]],
+ ['bloom','Hoa Viên',['Nụ Hồng','Nụ Viền Vàng','Nụ Hoa Nắng','Nụ Song Hoa','Nụ Cánh Bướm'],[1,5,13,29,52],[[5,6],[13,18],[23,32],[35,49],[48,69]],[4450,35000,99000,237000,534000]],
+ ['shower','Mưa Rào',['Mây Lam','Mây Cuộn','Mây Ngọc','Mây Cầu Vồng','Mây Thiên Vũ'],[2,8,18,34,65],[[7,8],[17,18],[29,31],[43,44],[64,65]],[12000,57500,157000,305000,700000]],
+ ['lantern','Trung Thu',['Đèn Lụa','Đèn Kim Tuyến','Đèn Trăng Non','Đèn Hoa Nguyệt','Đèn Trăng Sao'],[5,12,28,56,90],[[18,10],[29,18],[49,30],[73,49],[93,70]],[34000,92500,242000,588000,1120000]],
+ ['yule','Giáng Sinh',['Len Đỏ','Len Bông Tuyết','Len Lá Nhựa Ruồi','Len Chuông Vàng','Len Tuần Lộc'],[9,21,42,70,105],[[20,22],[35,36],[53,54],[70,73],[88,92]],[63000,177000,410000,806000,1310000]],
+ ['teatime','Tiệc Trà',['Tách Ngọc','Tách Viền Vàng','Tách Vẽ Hồng','Tách Hồng Nổi','Tách Hồng Hoàng Gia'],[3,9,24,45,77],[[6,13],[15,25],[26,45],[43,66],[61,87]],[19200,68000,199000,455000,900000]],
+ ['shoal','Đầm Ngọc',['Sò Hồng','Sò Viền Vàng','Sò Ngậm Ngọc','Sò Sao Biển','Sò San Hô'],[6,16,30,62,100],[[17,14],[32,22],[47,36],[74,54],[95,78]],[41000,139000,263000,682000,1245000]],
+ ['canopy','Rừng Mưa',['Lá Non','Lá Gân Vàng','Lá Bọ Rùa','Lá Hoa Đỏ','Lá Chuồn Chuồn'],[4,11,26,50,85],[[11,12],[22,24],[36,40],[57,62],[77,84]],[28500,83400,225000,528000,1050000]],
+ ['melody','Thiên Âm',['Ly Tím','Ly Nốt Nhạc','Ly Khóa Sol','Ly Cánh Trắng','Ly Vương Miện'],[12,33,60,95,145],[[23,25],[42,46],[62,68],[83,90],[101,106]],[92000,295000,652000,1190000,1800000]]
+];
+// The zodiac series uses the economy of the existing seasonal tiers.
+const GIAP=[
+ ['ty','Tý','Chuột',14],['suu','Sửu','Trâu',15],['dan','Dần','Hổ',16],
+ ['mao','Mão','Mèo',18],['thin','Thìn','Rồng',21],['ti','Tỵ','Rắn',19],
+ ['ngo','Ngọ','Ngựa',17],['mui','Mùi','Dê',20],['than','Thân','Khỉ',18],
+ ['dau','Dậu','Gà',16],['tuat','Tuất','Chó',15],['hoi','Hợi','Heo',14]
+];
+const GIAP_TITLES={"dan":["Hổ Đỏ","Hổ Vân Kim","Hổ Ngọc Đỏ","Hổ Vương","Hổ Thần Tài"],
+"mao":["Mèo Tím","Mèo Hoa Mẫu Đơn","Mèo Dải Lụa","Mèo Trăng Khuyết","Mèo Cung Trăng"],
+"thin":["Lam Long","Long Triều","Long Châu","Long Vương","Long Cung"],
+"ti":["Bạch Xà","Bạch Xà Viền Vàng","Bạch Xà Liên Hoa","Bạch Xà Ánh Trăng","Bạch Xà Ngọc Tuyền"],
+"than":["Kim Hầu","Kim Hầu Vòng Vàng","Kim Hầu Chiến Giáp","Kim Hầu Thần Trượng","Kim Hầu Thiên Xa"],
+"dau":["Gà Lông Lửa","Gà Đuôi Ngọc","Gà Bình Minh","Gà Nhật Ngọc","Gà Thái Dương"],
+"tuat":["Chó Tuyết","Chó Lam Ngọc","Chó Băng Tinh","Chó Sóng Bạc","Chó Canh Trăng"],
+"hoi":["Heo Hồng","Heo Kim Tiền","Heo Kim Ngân","Heo Phú Quý","Heo Kho Báu"],
+"ty":["Chuột Bạc","Chuột Sao Đêm","Chuột Trăng Non","Chuột Nguyệt Quế","Chuột Trăng Rằm"],
+"suu":["Trâu Xanh","Trâu Lúa Vàng","Trâu Chuông Vàng","Trâu Vân Ngọc","Trâu Mùa Vàng"],
+"ngo":["Bạch Mã","Ngựa Yên Vàng","Ngựa Mây","Thiên Mã","Ngựa Thần Mặt Trời"],
+"mui":["Dê Ngọc","Dê Hoa Ly","Dê Dây Leo","Dê Chuỗi Ngọc","Dê Vườn Tiên"]};
+for(const [code,sign,animal,model] of GIAP){
+ const [,,,levels,bonuses,prices]=POT_FAMILIES[model];
+ POT_FAMILIES.push(['giap_'+code,sign+' · '+animal,GIAP_TITLES[code],levels,bonuses,prices]);
+}
+const SERIES_POTS=[];
+for(const [f,[code,family,names,levels,bonuses,prices]] of POT_FAMILIES.entries()){
+ names.forEach((name,tier)=>{
+   const id='pot_'+code+'_'+tier, [goldBonus,expBonus]=bonuses[tier];
+   const priceGold=prices?.[tier]??[[5400,42000,125000,325000],[26000,88000,215000,540000],[49000,155000,345000,840000],[87000,270000,700000,1350000],[4500,35000,105000,235000],[20500,72000,203000,472000],[40500,125000,288000,615000],[13500,56500,166000,375000],[128000,345000,915000,1450000],[5000,62000,185000,510000],[73000,236000,565000,1210000],[4800,42500,119000,280000,645000],[22000,75500,221000,510000,968000],[46000,154000,365000,873000,1550000]][f][tier];
+   POTS[id]={id,name:'Chậu '+name,sprite:id,priceGold,priceXu:Math.ceil(priceGold/7500),
+     family,tier,timeCut:[0,3,6,9,12][tier],maxTier:names.length,required:levels[tier],goldBonus,expBonus,
+     next:tier+1<names.length?'pot_'+code+'_'+(tier+1):null,
+     desc:family+' • Bậc '+(tier+1)+'/'+names.length+' • +'+goldBonus+'% Vàng, +'+expBonus+'% EXP • Giảm '+[0,3,6,9,12][tier]+'% thời gian. Bộ 3/5/7 cùng tầng +5/8/12% Vàng và EXP.'};
+   SERIES_POTS.push(POTS[id]);
+ });
+}
+
+
+const GARDEN_CROPS=[
+ // key, name, level, minutes, seed price, gold, XP, dry rate, pest rate
+ ['daisy','Cúc Họa Mi',1,15,135,285,19,.80,.85],
+ ['tulip','Tulip Hồng',2,35,330,720,46,.70,.82],
+ ['lavender','Oải Hương',4,55,670,1480,87,.88,.91],
+ ['marigold','Vạn Thọ',6,75,1050,2340,135,.82,.87],
+ ['cosmos','Sao Nhái',3,40,400,910,56,.80,.82],
+ ['hydrangea','Cẩm Tú Cầu',11,130,2600,5700,276,.55,.81],
+ ['jasmine','Hoa Nhài',5,60,800,1750,103,.72,.80],
+ ['hibiscus','Dâm Bụt',9,105,1760,3900,211,.78,.82],
+ ['berry','Dâu Tây',8,90,1420,3200,180,.62,.73],
+ ['orange','Cam Ngọt',18,180,5100,14200,448,.72,.84],
+ ['pepper','Ớt Đỏ',15,120,3650,10200,350,.76,.86],
+ ['lemon','Chanh Vàng',22,210,6300,18300,565,.74,.83],
+ ['daffodil','Thủy Tiên',1,20,165,350,25,.74,.84],
+ ['carnation','Cẩm Chướng',3,45,480,1020,62,.78,.80],
+ ['poppy','Anh Túc Đỏ',5,55,710,1540,96,.82,.82],
+ ['pansy','Păng Xê',2,30,260,575,40,.76,.84],
+ ['lily','Ly Trắng',10,115,2180,4710,242,.70,.85],
+ ['glory','Bìm Bìm',4,50,580,1290,78,.81,.86],
+ ['peony','Mẫu Đơn Hồng',14,150,3500,8370,350,.70,.77],
+ ['mimosa','Mimosa Vàng',6,75,1100,2450,139,.86,.84],
+ ['camellia','Trà My Đỏ',12,135,2800,6100,308,.68,.82],
+ ['bell','Hoa Chuông',8,90,1500,3230,185,.69,.86],
+ ['blueberry','Việt Quất',9,100,1700,3760,210,.66,.79],
+ ['apple','Táo Đỏ',16,155,4250,11600,390,.75,.80],
+ ['grape','Nho Tím',20,195,5630,16000,510,.72,.75],
+ ['peach','Đào Tiên',24,225,7460,21250,615,.70,.77],
+ ['pineapple','Dứa Vàng',26,240,8250,23800,669,.90,.88],
+ ['heart','Hoa Tim Hồng',1,12,105,212,16,.72,.8],
+ ['starfruit','Khế Vàng',7,80,1230,2730,155,.86,.77],
+ ['lotus','Sen Hồng',4,48,550,1210,75,.55,.93],
+ ['eggplant','Cà Tím',15,105,3090,8510,310,.76,.89],
+ ['cherryred','Cà Chua Bi',16,75,2090,5640,215,.69,.84],
+ ['iris','Diên Vĩ',10,110,2010,4480,235,.79,.80]
+].map(([key,name,level,minutes,priceGold,gold,exp,dry,pest])=>{
+ const id='crop_'+key;
+ return SEEDS[id]={id,name,level,growSec:minutes*60,priceGold,gold,exp,sprite:id,care:[dry,pest],isVeg:['pepper','eggplant','cherryred'].includes(key)};
+});

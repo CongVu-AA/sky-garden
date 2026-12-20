@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vườn trưng bày • 100 chậu</title>
+<style>
+.art.zoom{border:0;border-radius:50%;display:block;padding:0;background:radial-gradient(ellipse at 50% 60%,#fff7cb,transparent 69%);cursor:zoom-in}
+.art.zoom:is(:focus-visible,:hover){background:radial-gradient(ellipse,#ffe795,#fff8c1 40%,transparent 70%)}
+dialog{color:#214352;border:3px solid #fff;border-radius:24px;text-align:center;background:radial-gradient(ellipse at 50% 37%,#fff9c9,#c4eeff 59%,#e7fff0);width:min(410px,94vw);padding:16px;box-shadow:0 15px 60px #15364666}
+dialog::backdrop{background:#0a2944a8}
+dialog h2{justify-content:center}
+dialog .art{width:min(240px,50vw,35vh);margin:4px auto}
+dialog.planted .art{width:min(202px,45vw,28vh);margin-top:min(135px,30vw,18vh)}
+dialog .art img:first-child{filter:drop-shadow(0 8px 6px #18629933)}
+dialog footer{display:flex;gap:4px;justify-content:center;margin-top:14px}
+dialog footer button{padding:9px 13px}
+dialog button[aria-current=true]{background:#185574;color:white}
+#dismiss{position:absolute;right:9px;top:9px;padding:5px 10px}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(170deg,#90d9ff,#e0f8ff 55%,#cdf4dd) fixed;color:#173850;font:16px system-ui,sans-serif}
+main,header{width:min(1020px,96%);margin:auto}
+header{padding:30px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,36px);letter-spacing:-1px}
+p{font-size:14px;margin-top:5px}
+a,button,select{border:1px solid #4187a955;border-radius:15px;background:#fff;color:#164863;font:700 14px system-ui;padding:10px 14px;text-decoration:none;cursor:pointer}
+a{white-space:nowrap;background:#185574;color:white}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;position:sticky;top:0;z-index:2;padding:10px;background:#d5f3ffed;border-radius:18px;flex-wrap:wrap}
+select{max-width:42vw}button[aria-pressed=true]{background:#15624f;color:#fff}
+section{margin:18px 0 24px;background:#ffffffe6;border-radius:24px;padding:18px;box-shadow:0 6px 0 #478fb522}
+h2{font-size:19px;display:flex;gap:10px;align-items:center}
+h2 small{font-size:12px;color:#277063;letter-spacing:1px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+figure{margin:0;min-width:0}figure small{display:block;color:#496875;font-size:12px;margin:5px 0}
+.art{width:min(95%,160px);aspect-ratio:52/50;margin:14px auto 6px;position:relative}
+.art img{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 3px #29547326)}
+.art .flower{position:absolute;width:111.54%;height:auto;transform:translate(-50%,-95%);filter:none}
+.planted .art{margin-top:clamp(60px,15vw,147px)}
+.actual .art{width:52px;height:50px}.actual.planted .art{margin-top:58px}
+figcaption{font-weight:700;font-size:clamp(11px,1.6vw,15px)}
+@media(max-width:600px){section{padding:12px 4px}.row{gap:1px}h2{margin-left:8px}header{padding-top:16px}p{font-size:12px}a,button,select{font-size:12px;padding:9px}figure small{font-size:10px}}
+.guardians section{background:linear-gradient(#dff8ff,#a4deff 52%,#faffff 85%);border:2px solid white}.guardians .zoom{background:none}.guardians .zoom:hover{background:radial-gradient(ellipse,#fff6bf,transparent 70%)}
+.guardians #gallery.elite{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(222px,47%),1fr));gap:10px;margin:16px 0}
+.guardians .elite section{padding:10px 4px;margin:0}
+.guardians .elite h2{font-size:15px;justify-content:center}
+.guardians .elite .row{grid-template-columns:1fr}
+.guardians .elite figure:not(:last-child){display:none}
+.guardians .elite.planted:not(.actual) .art{margin-top:min(30vw,139px)}
+.guardians .elite:not(.actual) .art{width:min(96%,204px)}
+.guardians .elite section{padding:17px 6px 13px}
+.guardians .elite .art{margin-bottom:0}
+.guardians .elite figure small{font-size:12px}
+@media(max-width:500px){.guardians .elite figure small{font-size:11px}.guardians nav{gap:5px}.guardians nav>*{font-size:11px;padding:7px}}
+</style>
+<header><div><h1 id="heading">Vườn trưng bày</h1><p id="summary">8 dòng chậu · 5 bậc mỗi dòng · Trồng thử miễn phí</p></div><a href="./">Vào vườn →</a></header>
+<dialog id="inspect" aria-labelledby="pot-title"><button id="dismiss" aria-label="Đóng">×</button><div id="detail"></div></dialog><main><nav><button id="elite" hidden aria-pressed="false">Chỉ xem bậc 5</button><a id="switch" href="?bo=giap">12 con giáp</a><select id="crop" aria-label="Chọn cây trồng thử"><option value="">Chậu trống</option></select><button id="scale" aria-pressed="false">Cỡ trong game</button></nav><div id="gallery"></div></main>
+<script src="src/assets/registry.js"></script><script src="src/data/catalogs.js"></script>
+<script src="src/data/season-art.js"></script>
+<script>
+const pairView=globalThis.location?.search==='?bo=ti-than';
+const zodiac=pairView||globalThis.location?.search==='?bo=giap';
+if(zodiac){
+ document.body?.classList.add("guardians");const elite=document.querySelector("#elite");elite.hidden=false;elite.onclick=()=>{
+  const onlyLast=gallery.classList.toggle('elite')
+  elite.setAttribute('aria-pressed',onlyLast)
+  elite.textContent=onlyLast?'Xem cả 5 bậc':'Chỉ xem bậc 5'
+  history.replaceState(null,'',onlyLast?'#bac5':location.search)
+ }
+ document.querySelector('#heading').textContent=pairView?'Bạch Xà và Kim Hầu':'Linh thú trên mây';
+ document.querySelector('#summary').textContent=pairView?'Hai linh thú · Mỗi dòng 5 bậc · Chạm để phóng to':'12 con giáp · Chạm vào chậu để xem từng bậc';
+ const back=document.querySelector('#switch');back.textContent=pairView?'Xem 12 con giáp':'8 dòng chậu cũ';back.href=pairView?'?bo=giap':'chau.html';
+}
+const crop=document.querySelector('#crop'),scale=document.querySelector('#scale'),gallery=document.querySelector('#gallery');
+for(const id of ['flw_purple','crop_daisy','crop_tulip','crop_berry','crop_lemon',...GARDEN_CROPS.slice(-6).map(s=>s.id)])crop.add(new Option(SEEDS[id].name,id));
+function foreground(id){
+ return zodiac&&crop.value?'<img aria-hidden="true" alt="" style="position:absolute;inset:0;filter:none" src="'+ASSET_DATA['front_'+id]+'">':''
+}
+function render(){
+ gallery.classList.toggle('planted',!!crop.value);
+ gallery.innerHTML=(pairView?POT_FAMILIES.filter(([k])=>k==='giap_ti'||k==='giap_than'):zodiac?POT_FAMILIES.slice(22):POT_FAMILIES.slice(14,22)).map(([code,label,names],i)=>
+ `<section><h2><small>${String(i+1).padStart(2,"0")}</small>${label}</h2><div class="row">${names.map((name,j)=>{
+ const p=POTS['pot_'+code+'_'+j],[x,y]=SEASON_SOIL[p.id];
+ return `<figure><button type="button" class="art zoom" data-view="${p.id}" title="Phóng to ${p.name}"><img alt="${p.name}" src="${ASSET_DATA[p.id]}">${crop.value?`<img class="flower" alt="" style="${zodiac?"width:95.92%;":""}left:${x*100}%;top:${y*100}%" src="${ASSET_DATA[crop.value]}">`:''}${foreground(p.id)}</button><figcaption>${name}</figcaption><small>Bậc ${j+1} · Cấp ${p.required}</small><small>+${p.goldBonus}% vàng · +${p.expBonus}% EXP<br>Giảm ${p.timeCut}% thời gian</small></figure>`;
+ }).join('')}</div></section>`).join('');
+}
+const inspect=document.querySelector('#inspect')
+function examine(id){
+ const p=POTS[id], [x,y]=SEASON_SOIL[id]
+ const line=SERIES_POTS.filter(q=>q.family===p.family)
+ inspect.classList.toggle('planted',!!crop.value)
+ document.querySelector('#detail').innerHTML=`<h2 id="pot-title">${p.name}</h2>
+ <p>${p.family} · Mở cấp ${p.required}</p>
+ <div class="art"><img src="${ASSET_DATA[id]}" alt="${p.name}">${crop.value?'<img class="flower" alt="" style="left:'+x*100+'%;top:'+y*100+'%;'+(zodiac?'width:95.92%':'')+'" src="'+ASSET_DATA[crop.value]+'">':''}${foreground(id)}</div>
+ <b>+${p.goldBonus}% vàng · +${p.expBonus}% EXP · Giảm ${p.timeCut}% thời gian</b>
+ <footer>${line.map(q=>'<button data-step="'+q.id+'" aria-label="Bậc '+(q.tier+1)+'" aria-current="'+(q.id===id)+'">'+(q.tier+1)+'</button>').join('')}</footer>`
+ if(!inspect.open)inspect.showModal()
+ inspect.querySelector('[aria-current=true]').focus()
+}
+gallery.onclick=e=>{const b=e.target.closest('[data-view]');if(b)examine(b.dataset.view)}
+if(inspect)inspect.onclick=e=>{
+ const step=e.target.dataset.step
+ if(step)examine(step)
+ else if(e.target.id==='dismiss'||e.target===inspect)inspect.close()
+}
+scale.onclick=()=>scale.setAttribute('aria-pressed',gallery.classList.toggle('actual'));
+crop.onchange=render;render();
+if(zodiac&&globalThis.location?.hash==='#bac5')document.querySelector('#elite').click()
+</script></html>

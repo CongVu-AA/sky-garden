@@ -44,14 +44,14 @@ function leaveFriendGarden() {
 function addCareAnim(type, x, y, sprite = null) {
   STATE.careAnims.push({ type, x, y, sprite, life: 1.0, maxLife: 1.0 });
 }
-function getEffectiveGrowSec(slot) {
+function getEffectiveGrowSec(slot, locationSlot=slot) {
   const seed = SEEDS[slot.seed]; if (!seed) return 8;
   const potSpeed = 1 + Math.min(0.30,(STATE.personalSkills?.timeLv||0)*0.03);
   const care=cropCare(slot.seed);
   const waterMult = slot.watered ? 1.0 : care.dry;
   const bugPenalty = slot.bug ? care.pest : 1.0;
-  const kingdomSpeed=seed.isVeg&&STATE.twilightSlots.includes(slot)?1+kingdomBonus("speed"):1;
-  return seed.growSec / (potSpeed * waterMult * bugPenalty * kingdomSpeed);
+  const kingdomSpeed=seed.isVeg&&STATE.twilightSlots.includes(locationSlot)?1+kingdomBonus("speed"):1;
+  return seed.growSec * (1-(POTS[slot.pot]?.timeCut||0)/100) / (potSpeed * waterMult * bugPenalty * kingdomSpeed);
 }
 function getGrowthProgress(slot) {
   if(!slot?.seed||!SEEDS[slot.seed])return 0;

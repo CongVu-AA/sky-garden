@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Khu Vườn Trên Mây — Zing Me HTML5 (1:1)</title>
+<title>Khu Vườn Trên Mây — R14</title>
 <link rel="icon" type="image/svg+xml" href="assets/ui/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,7 +11,20 @@
 <link rel="stylesheet" href="src/styles/base.css" />
 <link rel="stylesheet" href="src/styles/r7-theme.css" />
 <link rel="stylesheet" href="src/styles/refinements.css" />
-</head>
+<style>#parcels{color:#633a20;font-size:14px;font-weight:700;text-align:center;background:#fff1c9;border-radius:16px;padding:12px}
+#parcels .parcel{display:grid;grid-template-columns:50px 1fr 110px;align-items:center;gap:10px;text-align:left;background:#fffaf0;border:1px solid #e7c887;border-radius:12px;margin:7px 0;padding:6px 12px}
+#parcels b{font-size:16px;color:#356127}
+#parcels .parcel-track{background:#e4d8b6;border-radius:6px;height:7px;margin:4px 0;overflow:hidden}
+#parcels i{display:block;background:linear-gradient(#9bd654,#51a034);height:100%}
+#parcels footer{display:flex;justify-content:space-between;gap:6px}
+#parcels button:disabled{opacity:.65;filter:grayscale(.85)}
+</style>
+<style>
+#pot-range,#seed-order{align-self:center;margin-left:7px;background:#fff2cb;color:#583211;border:2px solid #bf782c;border-radius:9px;padding:5px;font:bold 12px Arial;max-width:127px}
+.kiln-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:5px 0}
+.kiln-tabs button{background:#204a6e;color:white;border:1px solid #90dcee;border-radius:12px;font:bold 11px sans-serif;cursor:pointer;padding:4px 1px}
+.kiln-tabs .chosen,.kiln-tabs button:hover{color:#603414;background:#ffdf76;border-color:#fff3c4}
+</style></head>
 <body>
 <div id="stage-scaler">
   <div id="game-shell">
@@ -202,6 +215,7 @@
 <script src="src/ui/shop-and-dialogs.js"></script>
 <script src="src/render/canvas-context.js"></script>
 <script src="src/ui/upgrade-and-activities.js"></script>
+<script src="src/data/season-art.js"></script>
 <script src="src/render/sprites.js"></script>
 <script src="src/render/game-loop.js"></script>
 <script src="src/input/pointer.js"></script>
@@ -209,6 +223,7 @@
 <script src="src/core/progression.js"></script>
 <script src="src/core/cloud-progression.js"></script>
 <script src="src/gameplay/farming.js"></script>
+<script src="src/ui/planter.js"></script>
 <script src="src/core/persistence.js"></script>
 <script src="src/core/bootstrap.js"></script>
 <script src="src/ui/r7-art-renderer.js"></script>
